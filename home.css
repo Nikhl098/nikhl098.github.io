@@ -276,3 +276,9 @@ section[id]{scroll-margin-top:68px}
 .burst{position:fixed;width:8px;height:8px;border-radius:50%;background:#ff7a1a;pointer-events:none;z-index:99;box-shadow:0 0 12px #ff6a00}
 @media(max-width:899px){.scene3d{--s:92px;right:10%;top:10%}.badge3d{font-size:.68rem;padding:6px 10px}.badge3d.b1{left:3%;top:8%}.badge3d.b2{left:5%;top:30%}.badge3d.b3{right:3%;top:34%}.orb3d{width:70px;height:70px}.orb3d.o2{width:46px;height:46px}.marquee.m3{transform:rotateX(10deg) rotateZ(-1.2deg)}}
 @media(prefers-reduced-motion:reduce){#fx,.scene3d,.badge3d,.orb3d,.burst{display:none!important}.chip,.num b,.btn::after{animation:none!important}.marquee.m3{transform:none}.p-card.tilting h3,.p-card.tilting .p-top,.p-card.tilting .p-more{transform:none}}
+
+/* fixes */
+html,body{overflow-x:clip}
+body{overflow-x:hidden}
+.sec>.wrap,.numbers>.wrap{position:relative;z-index:1}
+@media(min-width:900px){.scroll-hint{left:auto;right:34px;bottom:24px;transform:none}}
