@@ -58,8 +58,8 @@
     if(!vis)return;requestAnimationFrame(loop);
     var t=(performance.now()-t0)/1000;smx+=(pmx-smx)*.06;smy+=(pmy-smy)*.06;
     var small=W<900;
-    var R=small?Math.min(W*.13,58):Math.min(W*.1,H*.19,130);
-    var X=(small?W*.74:W*.86)+smx*10,Y=(small?96+R*1.1:Math.max(R*1.6+70,Math.min(H*.5,H-R*1.8)))+smy*8;
+    var R=small?Math.min(W*.13,58):Math.min(W*.05,H*.09,62);
+    var X=(small?W*.74:W*.125)+smx*8,Y=(small?96+R*1.1:H*.31)+smy*6;
     cx.clearRect(0,0,W,H);cx.globalAlpha=small?1:.85;
     var pulse=1+Math.sin(t*2.4)*.04,tilt=.82+smy*.05;
     /* outer glow */
