@@ -285,3 +285,5 @@ body{overflow-x:hidden}
 .mq-track span{white-space:nowrap}
 .marquee .mq-track.rev{margin-top:2px}
 @media(min-width:900px){.badge3d.b1{left:3%;top:22%}.badge3d.b2{left:2%;top:46%}.badge3d.b3{right:auto;left:3%;top:74%}}
+@media(min-width:900px){.badge3d.b1,.badge3d.b2,.badge3d.b3{left:4.5%}}
+@media(max-width:899px){.badge3d.b1,.badge3d.b2{left:6%}.badge3d.b3{right:6%}}
