@@ -314,3 +314,7 @@ td code,p code,li code{font:13px var(--mono);background:var(--line);padding:1px 
 }
 .ticket.major::before{background:var(--warn)}
 .ticket.minor::before{background:var(--cy)}
+
+/* fallback: never leave reveal content hidden */
+@keyframes rvfb{to{opacity:1;transform:none}}
+.js .rv:not(.in){animation:rvfb .01s 1.6s forwards}
