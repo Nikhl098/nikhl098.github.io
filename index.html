@@ -230,7 +230,7 @@
   if(mq){mq.classList.add('m3');var t2=mq.querySelector('.mq-track').cloneNode(true);t2.classList.add('rev');t2.style.display='flex';mq.appendChild(t2);mq.style.whiteSpace='normal';mq.style.padding='10px 0';}
   /* orbs */
   var orbs=[];
-  [['about','o1',6,10],['projects','o2',88,6],['skills','o1',90,60],['contact','o2',4,50]].forEach(function(a){
+  [['about','o1',6,10],['projects','o2',88,6],['skills','o1',90,60],['contact','o2',92,5]].forEach(function(a){
     var s=document.getElementById(a[0]);if(!s)return;var o=document.createElement('div');o.className='orb3d '+a[1];o.style.left=a[2]+'%';o.style.top=a[3]+'%';o.setAttribute('aria-hidden','true');s.insertBefore(o,s.firstChild);orbs.push({el:o,sec:s,k:(Math.random()*.25+.15)});
   });
   /* background 3D starfield / particles with scroll warp */
