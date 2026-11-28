@@ -60,7 +60,7 @@
     var t=(performance.now()-t0)/1000;smx+=(pmx-smx)*.06;smy+=(pmy-smy)*.06;
     var small=W<900;
     var R=small?Math.min(W*.13,58):Math.min(W*.06,H*.11,78);
-    var X=(small?W*.74:W*.125)+smx*8,Y=(small?150+R*1.1:H*.42)+smy*6;
+    var X=(small?W*.74:W*.125)+smx*8,Y=(small?185+R*1.1:H*.42)+smy*6;
     cx.clearRect(0,0,W,H);cx.globalAlpha=small?1:.85;
     var pulse=1+Math.sin(t*2.4)*.05,G='57,255,122';
     var gr=cx.createRadialGradient(X,Y,0,X,Y,R*2.8);gr.addColorStop(0,'rgba(57,255,122,.34)');gr.addColorStop(.4,'rgba(57,255,122,.1)');gr.addColorStop(1,'transparent');cx.fillStyle=gr;cx.fillRect(X-R*3,Y-R*3,R*6,R*6);
@@ -105,7 +105,7 @@
     var as=document.createElement('section');as.className='assemble';
     var rune=function(n){return '<svg class="em" viewBox="0 0 100 100"><polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="rgba(57,255,122,.08)" stroke="#39ff7a" stroke-width="3"/><polygon points="50,24 74,38 74,62 50,76 26,62 26,38" fill="none" stroke="#b8ffd0" stroke-width="2" stroke-dasharray="6 4"/><text x="50" y="62" text-anchor="middle" font-size="34" font-family="Impact,Arial Black,sans-serif" fill="#e8fff0">'+n+'</text></svg>';};
     var cards=[['#39ff7a','Decree I','Manual Testing','Disciplined test cases, step by step, each with a clear expected result.',rune('I'),-1.2],['#b8ffd0','Decree II','API Testing','Requests, status codes and responses checked with Postman.',rune('II'),1],['#12a857','Decree III','Bug Reporting','Defects written up with steps, evidence and severity, so developers can act at once.',rune('III'),-1],['#7fffd4','Decree IV','Automation','Selenium checks that run the repeat tests, so nothing slips past.',rune('IV'),1.4]];
-    as.innerHTML='<div class="dm-bg"></div><div class="dm-in"><div class="dm-ph"><img src="doom-portrait.jpg" alt=""></div><div class="dm-tx"><small>// the final phase of testing</small><h2>Doomsday</h2><p class="sub">No bug survives the final regression.</p></div></div><div class="hero-row">'+cards.map(function(c){return '<div class="hcard" style="--hc:'+c[0]+';--r:'+c[5]+'deg">'+c[4]+'<h4>'+c[1]+'</h4><small>'+c[2]+'</small><p>'+c[3]+'</p></div>';}).join('')+'</div>';
+    as.innerHTML='<div class="dm-bg"></div><div class="dm-in"><div class="dm-ph"><img src="doom-portrait.jpg" alt=""></div><div class="dm-tx"><small>// the final phase of testing</small><h2>Doomsday</h2><p class="sub">No bug survives the final regression.</p></div><p class="dm-credit">Doctor Doom cosplay photo by <a href="https://commons.wikimedia.org/wiki/File:LBCC_2013_-_Doctor_Doom_(11027746756)_(cropped).jpg" target="_blank" rel="noopener">Pat Loika</a>, CC BY 2.0, via Wikimedia Commons. Doctor Doom is a Marvel character; fan tribute.</p></div><div class="hero-row">'+cards.map(function(c){return '<div class="hcard" style="--hc:'+c[0]+';--r:'+c[5]+'deg">'+c[4]+'<h4>'+c[1]+'</h4><small>'+c[2]+'</small><p>'+c[3]+'</p></div>';}).join('')+'</div>';
     stn.parentNode.insertBefore(as,stn.nextSibling);
     var bg=as.querySelector('.dm-bg');
     function par(){var r=as.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;bg.style.transform='translateY('+(r.top*-.12)+'px) scale(1.15)';}

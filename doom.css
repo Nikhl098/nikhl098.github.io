@@ -196,3 +196,12 @@ linear-gradient(var(--c),var(--c)) 100% 100%/14px 2px no-repeat,linear-gradient(
 
 .doomtop{-webkit-text-stroke-width:2.5px!important}
 @media(max-width:899px){.hud-tag.t1{display:none}.doomtop{top:62px;font-size:2.6rem}.hero-bg-image{filter:brightness(.78) contrast(1.1) saturate(.85)!important}}
+
+.dm-credit{position:absolute;left:20px;right:20px;bottom:6px;margin:0;font:500 .62rem ui-monospace,Menlo,monospace;color:rgba(190,255,215,.6);letter-spacing:.04em}
+.dm-credit a{color:#b8ffd0;text-decoration:underline}
+.dm-in{padding-bottom:60px}
+.doom-face img{object-position:50% 14%!important}
+.dm-ph img{object-position:50% 20%}
+@media(max-width:899px){.doomtop{top:84px!important}}
+.dm-ph::before,.doom-face::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(160deg,rgba(0,60,28,.35),rgba(0,0,0,.5));mix-blend-mode:multiply}
+.dm-ph img,.doom-face img{filter:contrast(1.12) saturate(.9) brightness(.9)}
