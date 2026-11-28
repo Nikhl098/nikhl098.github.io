@@ -282,3 +282,5 @@ html,body{overflow-x:clip}
 body{overflow-x:hidden}
 .sec>.wrap,.numbers>.wrap{position:relative;z-index:1}
 @media(min-width:900px){.scroll-hint{left:auto;right:34px;bottom:24px;transform:none}}
+.mq-track span{white-space:nowrap}
+.marquee .mq-track.rev{margin-top:2px}
