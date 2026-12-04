@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Anniversary, Bhaiya &amp; Bhabhi</title>
+<meta property="og:title" content="Happy Anniversary, Bhaiya &amp; Bhabhi"><meta property="og:description" content="A little something, made with love.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--rose:#f4b6c2;--gold:#f0cf8a;--gold2:#c9a04a;--ink:#0b0716}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#f6e9ee;font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+body.lock{overflow:hidden;height:100vh;height:100dvh}
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 70% at 50% 0%,#2b1245 0%,#150a28 45%,#0b0716 80%)}
+canvas#fx{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+.stars i{position:fixed;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.2;animation:tw 3s ease-in-out infinite;z-index:0}
+@keyframes tw{50%{opacity:.9}}
+main{position:relative;z-index:2;max-width:520px;margin:0 auto}
+.gold{background:linear-gradient(180deg,#fff3c9,#f0cf8a 45%,#c9a04a 75%,#f6dd9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* intro */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(90% 60% at 50% 45%,#3a1555,#0b0716 75%);transition:opacity 1.2s,visibility 1.2s}
+#intro.gone{opacity:0;visibility:hidden}
+.ring{position:relative;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(240,207,138,.6);box-shadow:0 0 40px rgba(240,207,138,.25),inset 0 0 30px rgba(244,182,194,.15);animation:pulse 2.4s infinite}
+.ring::before,.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(240,207,138,.25);animation:ex 2.4s infinite}
+.ring::after{animation-delay:1.2s}
+@keyframes ex{from{transform:scale(.85);opacity:.9}to{transform:scale(1.35);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 70px rgba(244,182,194,.4),inset 0 0 40px rgba(244,182,194,.25)}}
+.ring svg{width:64px;height:64px;animation:hb 1.8s infinite}
+@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+#intro p{margin-top:34px;letter-spacing:.45em;text-transform:uppercase;font-size:13px;color:var(--gold);padding-left:.45em}
+#intro h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;margin-bottom:38px}
+/* sections */
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 26px}
+.eyebrow{letter-spacing:.55em;text-transform:uppercase;font-size:13px;color:var(--gold);padding-left:.55em}
+.title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(64px,22vw,104px);line-height:1;padding:8px 12px 14px;margin-top:10px}
+.names{font-size:clamp(34px,11vw,52px);font-style:italic;font-weight:500;color:#ffe9ef;margin-top:6px;line-height:1.15}
+.names b{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:.8em;color:var(--rose);line-height:.9}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0;color:var(--gold)}
+.orn i{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn i:last-child{transform:scaleX(-1)}
+.sub{font-size:21px;font-style:italic;color:#e9d3c0;max-width:320px;line-height:1.45}
+.scroll{margin-top:44px;color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px);opacity:.5}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.letter{max-width:360px;padding:38px 28px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(240,207,138,.35);box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.letter h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:42px;margin-bottom:14px}
+.letter p{font-size:21px;line-height:1.6;color:#f2e0d4;margin-bottom:14px}
+.letter p:last-of-type{margin-bottom:0}
+.sig{font-family:'Great Vibes',cursive;font-size:40px;margin-top:18px;color:var(--rose)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:360px;width:100%;margin-top:26px}
+.c{padding:24px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(244,182,194,.28)}
+.c span{display:block;margin-bottom:10px;line-height:0}
+.c b{display:block;font-weight:600;font-size:20px;color:var(--gold)}
+.c em{display:block;font-size:16px;color:#e6cfc6;margin-top:4px}
+h2.h{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(44px,14vw,64px);line-height:1.1}
+.btn{margin-top:30px;font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;letter-spacing:.12em;color:#2a1305;border:0;padding:16px 34px;border-radius:999px;cursor:pointer;background:linear-gradient(135deg,#fff3c9,#f0cf8a 50%,#c9a04a);box-shadow:0 10px 30px rgba(240,207,138,.35);transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.count{margin-top:16px;font-family:'Poppins',sans-serif;font-weight:300;font-size:13px;color:var(--rose);letter-spacing:.15em;min-height:20px}
+footer{padding:40px 20px 70px;text-align:center;font-style:italic;color:#bfa7a5;font-size:17px}
+</style></head><body class="lock">
+<div id="sky"></div><div class="stars" id="stars"></div><canvas id="fx"></canvas>
+
+<div id="intro">
+ <h2 class="gold">Bhaiya &amp; Bhabhi,<br>ye aapke liye</h2>
+ <div class="ring" id="go"><svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset="1" stop-color="#e0566f"/></linearGradient></defs><path fill="url(#g)" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 5 6.2 5c2 0 3.4 1 4.2 2.3h3.2C14.4 6 15.8 5 17.8 5 21 5 23.1 8.2 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg></div>
+ <p>Tap to open</p>
+</div>
+
+<main>
+ <section id="s1">
+  <div class="eyebrow rv">Celebrating</div>
+  <h1 class="title gold rv">Happy<br>Anniversary</h1>
+  <div class="orn rv"><i></i>&#10022;<i></i></div>
+  <div class="names rv" id="names"><span id="n1">Bhaiya</span><b>&amp;</b><span id="n2">Bhabhi</span></div>
+  <p class="sub rv" style="margin-top:22px">Do dil, ek kahani. Aur hum sab ki favourite jodi.</p>
+  <div class="scroll rv">scroll &#8595;</div>
+ </section>
+
+ <section>
+  <div class="letter rv">
+   <h3 class="gold">Dear Bhaiya &amp; Bhabhi,</h3>
+   <p>Aaj ka din sirf aapka hai. Aapki jodi ko dekh kar sach me lagta hai ki pyaar, samajh aur saath kya hota hai.</p>
+   <p>Har mushkil me aap ek dusre ka haath pakde rehte ho, aur har khushi ko saath me double kar dete ho. Hum sab ne aap dono se bahut kuch seekha hai.</p>
+   <p>Bhagwan kare aapka ye saath hamesha aise hi muskurata rahe, aur har saal pichle se zyada khoobsurat ho.</p>
+   <div class="sig">With lots of love, Nikhil</div>
+  </div>
+ </section>
+
+ <section>
+  <h2 class="h gold rv">Aapki jodi, hamari inspiration</h2>
+  <div class="grid">
+   <div class="c rv"><span><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#f0cf8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 5 6.2 5c2 0 3.4 1 4.2 2.3h3.2C14.4 6 15.8 5 17.8 5 21 5 23.1 8.2 21.6 11.7 19.5 16.4 12 21 12 21z" fill="#e0566f" stroke="#ffd1dc"/></svg></span><b>Pyaar</b><em>jo roz badhta hai</em></div>
+   <div class="c rv"><span><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#f0cf8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span><b>Saath</b><em>har haal me</em></div>
+   <div class="c rv"><span><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#f0cf8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#f0cf8a33"/></svg></span><b>Bharosa</b><em>jo kabhi nahi hilta</em></div>
+   <div class="c rv"><span><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#f0cf8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.3 3 4 3s3-1 4-3"/><circle cx="9" cy="9.5" r=".6" fill="#f0cf8a"/><circle cx="15" cy="9.5" r=".6" fill="#f0cf8a"/></svg></span><b>Hasi</b><em>jo ghar bhar de</em></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="eyebrow rv">One more thing</div>
+  <h2 class="h gold rv" style="margin-top:12px">Ek chhota sa surprise</h2>
+  <p class="sub rv" style="margin-top:14px">Neeche button dabao, aasman rang-birange ho jayega.</p>
+  <button class="btn rv" id="boom">Celebrate</button>
+  <div class="count" id="cnt"></div>
+ </section>
+ <footer>Made with &#10084;&#65039; by Nikhil, only for you two.</footer>
+</main>
+
+<script>
+(function(){
+ // names via ?h=Harsh&b=Name  (optional)
+ var q=new URLSearchParams(location.search),h=q.get('h'),b=q.get('b');
+ if(h)document.getElementById('n1').textContent=h;
+ if(b)document.getElementById('n2').textContent=b;
+ if(h||b)document.title='Happy Anniversary, '+(h||'Bhaiya')+' & '+(b||'Bhabhi');
+ // stars
+ var st=document.getElementById('stars');
+ for(var i=0;i<70;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.width=s.style.height=(1+Math.random()*2)+'px';st.appendChild(s)}
+ // canvas fx
+ var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2);
+ function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+ var P=[],petals=[],run=false,cols=['#ffd1dc','#f0cf8a','#ff7fa0','#fff3c9','#c9a0ff','#ffb347'];
+ function burst(x,y,n){var c=cols[(Math.random()*cols.length)|0],c2=cols[(Math.random()*cols.length)|0];
+  for(var i=0;i<n;i++){var a=Math.PI*2*i/n,v=2+Math.random()*3.2;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?c:c2})}}
+ function heartBurst(x,y){for(var i=0;i<70;i++){var t=Math.PI*2*i/70,hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));P.push({x:x,y:y,vx:hx*.28,vy:hy*.28,l:1.3,c:'#ff7fa0'})}}
+ function addPetal(){petals.push({x:Math.random()*W,y:-20,s:6+Math.random()*7,vy:.6+Math.random()*1.1,vx:(Math.random()-.5)*.8,r:Math.random()*6,vr:(Math.random()-.5)*.06,c:Math.random()<.5?'#ff9bb0':'#f6c1cc'})}
+ function loop(){cx.clearRect(0,0,W,H);
+  for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.011;if(p.l<=0){P.splice(i,1);continue}cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill()}
+  if(run&&Math.random()<.08)addPetal();
+  for(i=petals.length-1;i>=0;i--){var q2=petals[i];q2.x+=q2.vx+Math.sin(q2.y/40)*.4;q2.y+=q2.vy;q2.r+=q2.vr;if(q2.y>H+20){petals.splice(i,1);continue}
+   cx.save();cx.translate(q2.x,q2.y);cx.rotate(q2.r);cx.globalAlpha=.8;cx.fillStyle=q2.c;cx.beginPath();cx.ellipse(0,0,q2.s*.55,q2.s,0,0,7);cx.fill();cx.restore()}
+  cx.globalAlpha=1;requestAnimationFrame(loop)}loop();
+ var iv;
+ function show(){run=true;
+  var k=0;iv=setInterval(function(){burst(W*(.2+Math.random()*.6),H*(.15+Math.random()*.35),50);if(++k>7)clearInterval(iv)},450);
+  heartBurst(W/2,H*.5)}
+ // reveal
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}})},{threshold:.25});
+ document.querySelectorAll('.rv').forEach(function(el,i){io.observe(el)});
+ document.getElementById('go').addEventListener('click',function(){
+  document.getElementById('intro').classList.add('gone');document.body.classList.remove('lock');
+  setTimeout(show,500);
+  document.querySelectorAll('#s1 .rv').forEach(function(el,i){setTimeout(function(){el.classList.add('in')},700+i*350)});
+ });
+ var n=0,msgs=['Happy Anniversary!','Aap dono ko dher saara pyaar','Hamesha khush raho','Bhagwan aapki jodi salamat rakhe','Love you both!'];
+ document.getElementById('boom').addEventListener('click',function(){
+  for(var i=0;i<4;i++)(function(i){setTimeout(function(){burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.5),56)},i*220)})(i);
+  heartBurst(W/2,H*.45);for(var j=0;j<14;j++)addPetal();
+  document.getElementById('cnt').textContent=msgs[n%msgs.length];n++});
+})();
+</script>
+</body></html>
