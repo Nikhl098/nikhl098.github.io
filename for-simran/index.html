@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Good Morning, Simran</title>
-<meta property="og:title" content="Good Morning, Simran">
-<meta property="og:description" content="A little sunshine, just for you.">
+<title>For Simran</title>
+<meta property="og:title" content="For Simran">
+<meta property="og:description" content="A little surprise, just for you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -13,49 +13,63 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;font-family:'Poppins',sans-serif}
 body{background:#070b26}
+.vignette{position:fixed;inset:0;z-index:9;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,25,.3) 100%)}
 
-/* ---------- vignette ---------- */
-.vignette{position:fixed;inset:0;z-index:9;pointer-events:none;
-background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(5,8,25,.32) 100%)}
-
-/* ---------- skies ---------- */
+/* skies */
 .sky{position:fixed;inset:0;transition:opacity 2.5s ease}
 .sky-night{background:linear-gradient(180deg,#070b26 0%,#141b45 50%,#33245a 100%)}
 .sky-dawn{background:linear-gradient(180deg,#2b3a7a 0%,#7a4b8f 30%,#e2637e 55%,#ff9a5a 75%,#ffd28f 100%);opacity:0}
 .sky-day{background:linear-gradient(180deg,#3f97e3 0%,#7ec3f2 35%,#ffd9a0 70%,#ffedca 100%);opacity:0}
+.sky-sunset{background:linear-gradient(180deg,#1a1340 0%,#4a2468 32%,#a33a5e 58%,#ff7e47 80%,#ffc46b 100%);opacity:0}
 body.morning .sky-night{opacity:0}
 body.morning .sky-dawn{opacity:1}
 body.day .sky-dawn{opacity:0}
 body.day .sky-day{opacity:1}
+body.part-afternoon.day .sky-day{background:linear-gradient(180deg,#2b7fd4 0%,#5eb2ec 40%,#bfe4fb 75%,#eef8ff 100%)}
+body.dusk .sky-sunset{opacity:1}
+body.dusk .sky-night{opacity:0}
+body.night2 .sky-sunset{opacity:0}
+body.night2 .sky-night{opacity:1}
 
-/* ---------- stars ---------- */
+/* stars */
 .star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s infinite ease-in-out;transition:opacity 2s}
 @keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
-body.morning .star{opacity:0}
+body.morning .star,body.day .star,body.dusk .star{opacity:0!important;animation:none}
+body.part-afternoon .star{opacity:0!important;animation:none}
 
-/* ---------- moon ---------- */
+/* moon */
 .moon{position:fixed;top:11vh;right:14vw;width:84px;height:84px;border-radius:50%;z-index:2;transition:opacity 2.2s;
 background:radial-gradient(circle at 38% 36%,#fffdf2 0%,#f7ecd0 45%,#e8d9b4 100%);
 box-shadow:0 0 40px 14px rgba(255,240,200,.28),0 0 110px 45px rgba(255,235,190,.12)}
 .moon::after{content:"";position:absolute;left:18%;top:24%;width:16px;height:16px;border-radius:50%;background:rgba(210,195,160,.5);
 box-shadow:34px 22px 0 -3px rgba(210,195,160,.45),14px 40px 0 -5px rgba(210,195,160,.4)}
-body.morning .moon{opacity:0}
+body.morning .moon,body.day .moon,body.dusk .moon{opacity:0}
+body.part-afternoon .moon{opacity:0}
 
-/* ---------- shooting star ---------- */
+/* shooting star */
 .shoot{position:fixed;top:14vh;left:-10vw;width:120px;height:2px;z-index:2;border-radius:2px;
 background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;transform:rotate(-18deg)}
 .shoot.go{animation:shoot 1.4s ease-out forwards}
 @keyframes shoot{0%{opacity:0;transform:rotate(-18deg) translateX(0)}8%{opacity:1}100%{opacity:0;transform:rotate(-18deg) translateX(135vw)}}
 
-/* ---------- sun ---------- */
-.sun{opacity:0;transition:bottom 5s cubic-bezier(.3,.7,.3,1),opacity 1.5s;position:fixed;left:50%;bottom:-30vh;width:170px;height:170px;margin-left:-85px;border-radius:50%;
+/* sun */
+.sun{opacity:0;transition:bottom 5s cubic-bezier(.3,.7,.3,1),opacity 1.5s,width 5s,height 5s,margin 5s;position:fixed;left:50%;bottom:-34vh;width:170px;height:170px;margin-left:-85px;border-radius:50%;
 background:radial-gradient(circle at 50% 45%,#fff7d6 0%,#ffe27a 35%,#ffb347 70%,#ff8c42 100%);
-box-shadow:0 0 60px 25px rgba(255,200,90,.55),0 0 140px 70px rgba(255,160,60,.25);
-z-index:2}
-body.morning .sun{opacity:1}body.day .sun{bottom:34vh}
-.rays{opacity:0;position:fixed;left:50%;bottom:-30vh;width:340px;height:340px;margin-left:-170px;z-index:1;
+box-shadow:0 0 60px 25px rgba(255,200,90,.55),0 0 140px 70px rgba(255,160,60,.25);z-index:2}
+body.morning .sun{opacity:1}
+body.day .sun{bottom:34vh}
+body.part-afternoon.day .sun{bottom:56vh;width:130px;height:130px;margin-left:-65px}
+body.dusk .sun{opacity:1;bottom:4vh;width:240px;height:240px;margin-left:-120px;
+background:radial-gradient(circle at 50% 45%,#fff3c9 0%,#ffcf6e 30%,#ff9040 65%,#f45b2f 100%);
+box-shadow:0 0 80px 35px rgba(255,150,70,.6),0 0 180px 90px rgba(255,110,50,.3)}
+body.night2 .sun{opacity:0;bottom:-34vh}
+.rays{opacity:0;position:fixed;left:50%;bottom:-34vh;width:340px;height:340px;margin-left:-170px;z-index:1;
 animation:spin 40s linear infinite;transition:bottom 5s cubic-bezier(.3,.7,.3,1),opacity 1.5s}
-body.morning .rays{opacity:.85}body.day .rays{bottom:34vh}
+body.morning .rays{opacity:.85}
+body.day .rays{bottom:34vh}
+body.part-afternoon.day .rays{bottom:56vh}
+body.dusk .rays{opacity:.25;bottom:4vh}
+body.night2 .rays{opacity:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .rays span{position:absolute;left:50%;top:50%;width:6px;height:150px;margin:-75px 0 0 -3px;border-radius:3px;
 background:linear-gradient(180deg,rgba(255,230,150,0) 0%,rgba(255,220,130,.9) 100%);transform-origin:center}
@@ -72,45 +86,50 @@ background:linear-gradient(180deg,rgba(255,230,150,0) 0%,rgba(255,220,130,.9) 10
 .rays span:nth-child(11){transform:rotate(300deg) translateY(-160px)}
 .rays span:nth-child(12){transform:rotate(330deg) translateY(-160px)}
 
-/* ---------- light beams ---------- */
+/* light beams */
 .beam{position:fixed;left:50%;bottom:34vh;width:60vmax;height:60vmax;margin-left:-30vmax;z-index:1;opacity:0;transition:opacity 3s ease 2s;pointer-events:none;
 background:conic-gradient(from 0deg at 50% 50%,rgba(255,225,140,0) 0deg,rgba(255,225,140,.12) 12deg,rgba(255,225,140,0) 24deg,rgba(255,225,140,.1) 40deg,rgba(255,225,140,0) 58deg,rgba(255,225,140,.12) 74deg,rgba(255,225,140,0) 92deg,rgba(255,225,140,.1) 110deg,rgba(255,225,140,0) 128deg,rgba(255,225,140,.12) 144deg,rgba(255,225,140,0) 162deg,rgba(255,225,140,.1) 180deg,rgba(255,225,140,0) 198deg,rgba(255,225,140,.12) 214deg,rgba(255,225,140,0) 232deg,rgba(255,225,140,.1) 250deg,rgba(255,225,140,0) 268deg,rgba(255,225,140,.12) 284deg,rgba(255,225,140,0) 302deg,rgba(255,225,140,.1) 320deg,rgba(255,225,140,0) 338deg);
 border-radius:50%}
 body.day .beam{opacity:1}
 
-/* ---------- clouds ---------- */
+/* clouds */
 .cloud{position:fixed;opacity:0;transition:opacity 3s;z-index:3;animation:drift linear infinite}
 body.day .cloud{opacity:.9}
+body.dusk .cloud{opacity:.45}
+body.night2 .cloud{opacity:.14}
 @keyframes drift{from{transform:translateX(-35vw)}to{transform:translateX(135vw)}}
 .cloud svg{display:block}
 .c1{top:12%;animation-duration:70s}
 .c2{top:24%;animation-duration:95s;animation-delay:-40s}
 .c3{top:7%;animation-duration:120s;animation-delay:-75s}
 
-/* ---------- birds ---------- */
+/* birds */
 .bird{position:fixed;z-index:4;opacity:0;transition:opacity 2s;animation:fly linear infinite}
-body.day .bird{opacity:1}
+body.day .bird,body.dusk .bird{opacity:1}
 @keyframes fly{from{transform:translateX(-15vw) translateY(0)}to{transform:translateX(115vw) translateY(-4vh)}}
 .bird svg{animation:flap .5s infinite alternate ease-in-out;transform-origin:center}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
 .b1{top:26%;animation-duration:26s;animation-delay:2s}
 .b2{top:32%;animation-duration:32s;animation-delay:9s}
 .b3{top:21%;animation-duration:38s;animation-delay:17s}
+body.dusk .bird svg path{stroke:#2a1a3a}
 
-/* ---------- meadow ---------- */
-.meadow{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:5;opacity:0;transition:opacity 3s;
+/* meadow */
+.meadow{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:5;opacity:0;transition:opacity 3s,filter 3s;
 background:linear-gradient(180deg,#45a853 0%,#2b7a38 100%);border-radius:60% 60% 0 0/40px 40px 0 0}
-body.day .meadow{opacity:1}
-.flowers{position:fixed;bottom:2vh;left:0;right:0;display:flex;justify-content:space-evenly;align-items:flex-end;z-index:6;opacity:0;transition:opacity 3s 1s}
-body.day .flowers{opacity:1}
+body.day .meadow,body.dusk .meadow{opacity:1}
+body.night2 .meadow{opacity:1;filter:brightness(.4) saturate(.7)}
+.flowers{position:fixed;bottom:2vh;left:0;right:0;display:flex;justify-content:space-evenly;align-items:flex-end;z-index:6;opacity:0;transition:opacity 3s 1s,filter 3s}
+body.day .flowers,body.dusk .flowers{opacity:1}
+body.night2 .flowers{opacity:1;filter:brightness(.48)}
 .flower{animation:sway 3.2s infinite ease-in-out;transform-origin:bottom center}
 .flower:nth-child(2n){animation-delay:.7s}
 .flower:nth-child(3n){animation-delay:1.3s}
 @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 
-/* ---------- butterflies ---------- */
+/* butterflies */
 .butterfly{position:fixed;z-index:7;opacity:0;transition:opacity 2s ease 3s}
-body.day .butterfly{opacity:1}
+body.day .butterfly,body.dusk .butterfly{opacity:1}
 .butterfly .wingL,.butterfly .wingR{transform-origin:center;animation:bflap .28s infinite alternate ease-in-out}
 .butterfly .wingR{animation-name:bflapR}
 @keyframes bflap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
@@ -120,34 +139,46 @@ body.day .butterfly{opacity:1}
 @keyframes bp1{0%{left:-6vw;bottom:24vh}25%{left:30vw;bottom:34vh}50%{left:62vw;bottom:26vh}75%{left:84vw;bottom:36vh}100%{left:112vw;bottom:28vh}}
 @keyframes bp2{0%{left:106vw;bottom:30vh}25%{left:70vw;bottom:38vh}50%{left:44vw;bottom:27vh}75%{left:18vw;bottom:37vh}100%{left:-12vw;bottom:29vh}}
 
-/* ---------- sparkles ---------- */
+/* sparkles / fireflies / petals */
 .spark{position:fixed;width:8px;height:8px;z-index:7;pointer-events:none;opacity:0;
 background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 70%);border-radius:50%}
 body.day .spark{animation:rise 5s infinite ease-in}
+body.night2 .spark{width:7px;height:7px;background:radial-gradient(circle,#ffedb0 0%,rgba(255,220,120,0) 70%);animation:firefly 5.5s infinite ease-in-out}
 @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-45vh) scale(1.2)}}
+@keyframes firefly{0%,100%{opacity:0;transform:translate(0,0)}18%{opacity:1}45%{opacity:.35;transform:translate(4vw,-7vh)}70%{opacity:1;transform:translate(-3vw,-11vh)}90%{opacity:0}}
+.petal{position:fixed;top:-6vh;width:15px;height:15px;border-radius:70% 0 70% 0;z-index:7;pointer-events:none;opacity:0;
+background:linear-gradient(135deg,#ffd9ea,#ffb3d1)}
+body.part-afternoon.day .petal{animation:petalfall linear infinite}
+@keyframes petalfall{0%{transform:translate(0,0) rotate(0deg);opacity:0}8%{opacity:.95}50%{transform:translate(6vw,52vh) rotate(200deg)}100%{transform:translate(-4vw,112vh) rotate(380deg);opacity:0}}
 
-/* ---------- hero text ---------- */
+/* hero text */
 .hero{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8;text-align:center;padding:0 24px;pointer-events:none}
-.gm{font-size:clamp(40px,11vw,80px);font-weight:700;letter-spacing:6px;line-height:1.1;
+.gm{font-size:clamp(30px,8.6vw,64px);font-weight:700;letter-spacing:5px;line-height:1.15;white-space:nowrap}
+.gm span{display:inline-block;opacity:0;transform:translateY(28px) scale(.8);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.9,.3,1.3);
 background:linear-gradient(90deg,#ff8c42,#ffd93b,#fff3b0,#ff8c42);background-size:200% auto;
--webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;
-opacity:0;transform:translateY(30px);transition:all 1.4s ease .8s}
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{to{background-position:200% center}}
+body.day .gm span,body.dusk .gm span,body.night2 .gm span{opacity:1;transform:none}
+body.part-afternoon .gm{font-size:clamp(24px,7.2vw,54px)}
+body.part-evening .gm{font-size:clamp(30px,8.8vw,66px)}
 .name{font-family:'Great Vibes',cursive;font-size:clamp(60px,17vw,116px);color:#fff;
-text-shadow:0 4px 34px rgba(255,150,60,.65);opacity:0;transform:scale(.6);transition:all 1.6s cubic-bezier(.2,.9,.3,1.3) 1.6s}
+text-shadow:0 4px 34px rgba(255,150,60,.65);opacity:0;transform:scale(.6);transition:all 1.6s cubic-bezier(.2,.9,.3,1.3) 1.4s}
 .sub{margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:clamp(17px,4.6vw,23px);font-weight:500;color:#5b4a2f;background:rgba(255,255,255,.78);
-padding:11px 26px;border-radius:40px;backdrop-filter:blur(4px);box-shadow:0 4px 18px rgba(120,80,20,.12);opacity:0;transform:translateY(20px);transition:all 1.2s ease 2.6s;max-width:90vw}
-body.day .gm,body.day .name,body.day .sub{opacity:1;transform:none}
+padding:11px 26px;border-radius:40px;backdrop-filter:blur(4px);box-shadow:0 4px 18px rgba(120,80,20,.12);opacity:0;transform:translateY(20px);transition:all 1.2s ease 2.4s;max-width:90vw}
 .quote{margin-top:16px;font-family:'Cormorant Garamond',serif;font-size:clamp(15px,4.1vw,18px);color:#6d5a3a;font-style:italic;min-height:1.5em;
-opacity:0;transition:opacity 1.2s ease 3.4s}
-body.day .quote{opacity:.95}
+opacity:0;transition:opacity 1.2s ease 3.2s}
+body.day .quote,body.dusk .quote{opacity:.95}
+body.day .name,body.day .sub,body.dusk .name,body.dusk .sub,body.night2 .name,body.night2 .sub{opacity:1;transform:none}
+body.night2 .quote{opacity:.95;color:#e9dfc9}
+body.night2 .sub{background:rgba(22,18,46,.55);color:#ffe9c9;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+body.night2 .name{text-shadow:0 4px 34px rgba(160,140,255,.6)}
 .sig{position:fixed;bottom:calc(22vh + 14px);left:0;right:0;text-align:center;z-index:8;font-size:13px;letter-spacing:1px;color:#fff;
-opacity:0;transition:opacity 1.5s ease 4s;text-shadow:0 1px 8px rgba(0,0,0,.25)}
-body.day .sig{opacity:.85}
+opacity:0;transition:opacity 1.5s ease 3.8s;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+body.day .sig,body.dusk .sig,body.night2 .sig{opacity:.85}
 
-/* ---------- intro ---------- */
+/* intro */
 .intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;padding:0 30px;transition:opacity 1.4s ease,visibility 1.4s}
-body.morning .intro{opacity:0;visibility:hidden}
+body.morning .intro,body.dusk .intro,body.night2 .intro{opacity:0;visibility:hidden}
 .intro .eyebrow{font-size:12px;letter-spacing:5px;font-weight:600;color:#8f97d8;text-transform:uppercase}
 .intro h1{font-family:'Great Vibes',cursive;font-size:clamp(52px,14vw,96px);color:#ffe9b8;font-weight:400;
 text-shadow:0 0 40px rgba(255,200,100,.35);animation:float 3.5s infinite ease-in-out}
@@ -159,12 +190,21 @@ box-shadow:0 8px 30px rgba(255,180,70,.45),inset 0 1px 0 rgba(255,255,255,.6);
 animation:pulse 2s infinite ease-in-out;transition:transform .2s}
 .tapbtn:active{transform:scale(.94)}
 @keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(255,180,70,.45)}50%{box-shadow:0 8px 46px rgba(255,190,80,.8)}}
+body.part-afternoon .intro{background:linear-gradient(180deg,#1c5da6 0%,#4f9fd8 45%,#a5d6f2 78%,#d8effc 100%)}
+body.part-afternoon .intro .eyebrow{color:#d8eaff}
+body.part-afternoon .intro h1{color:#fff;text-shadow:0 0 40px rgba(255,240,180,.5)}
+body.part-afternoon .intro p{color:#eaf4ff}
+body.part-evening .intro{background:linear-gradient(180deg,#120e2e 0%,#38225e 42%,#7c3763 72%,#d96a4b 100%)}
+body.part-evening .intro .eyebrow{color:#e8c9de}
+body.part-evening .intro h1{color:#ffd9b0}
+body.part-evening .intro p{color:#f2dce8}
 @media (min-width:768px){.sun{width:220px;height:220px;margin-left:-110px}}
 </style>
 </head>
 <body>
 
 <div class="sky sky-day"></div>
+<div class="sky sky-sunset"></div>
 <div class="sky sky-dawn"></div>
 <div class="sky sky-night"></div>
 
@@ -198,9 +238,9 @@ animation:pulse 2s infinite ease-in-out;transition:transform .2s}
 <div class="vignette"></div>
 
 <div class="hero">
-  <div class="gm">GOOD MORNING</div>
+  <div class="gm" id="gm"></div>
   <div class="name">Simran</div>
-  <div class="sub">A brand new day, a fresh new smile. Wishing you a beautiful morning!</div>
+  <div class="sub" id="sub"></div>
   <div class="quote" id="quote"></div>
 </div>
 <div class="sig">with love, Nikhil</div>
@@ -208,11 +248,57 @@ animation:pulse 2s infinite ease-in-out;transition:transform .2s}
 <div class="intro" id="intro">
   <div class="eyebrow">A little surprise</div>
   <h1>For Simran</h1>
-  <p>Somewhere between the stars and the sunrise, this was made just for you. Tap below and watch the morning come alive.</p>
-  <button class="tapbtn" id="tap">Begin the Day</button>
+  <p id="introtext"></p>
+  <button class="tapbtn" id="tap">Begin</button>
 </div>
 
 <script>
+// Greeting matches the viewer's local time: morning before 12:00, afternoon 12:00-16:00, evening from 16:00.
+var forced=new URLSearchParams(location.search).get('part');
+var hour=new Date().getHours();
+var part=(forced==='morning'||forced==='afternoon'||forced==='evening')?forced:(hour<12?'morning':(hour<16?'afternoon':'evening'));
+document.body.classList.add('part-'+part);
+
+var GREET={
+  morning:{
+    title:'Good Morning, Simran',gm:'GOOD MORNING',
+    sub:'A brand new day, a fresh new smile. Wishing you a beautiful morning!',
+    btn:'Begin the Day',
+    intro:'Somewhere between the stars and the sunrise, this was made just for you. Tap below and watch the morning come alive.',
+    quotes:['May your day be as lovely as your smile.','Rise and shine. The world is brighter with you in it.','Every sunrise is a new page. Make today beautiful.','Sending you sunshine and a pocketful of smiles.']
+  },
+  afternoon:{
+    title:'Good Afternoon, Simran',gm:'GOOD AFTERNOON',
+    sub:'The best smiles of the day are still ahead. Wishing you a lovely afternoon!',
+    btn:'Brighten the Day',
+    intro:'A pocketful of sunshine, saved just for you. Tap below and watch the afternoon light up.',
+    quotes:['Hope your day is as lovely as your smile.','Sunshine, chai, and a little break. You deserve all three.','The best part of the day is still ahead of you.','Sending you warm thoughts this afternoon.']
+  },
+  evening:{
+    title:'Good Evening, Simran',gm:'GOOD EVENING',
+    sub:'As the sun sets, may your heart stay bright. Wishing you a beautiful evening!',
+    btn:'Begin the Evening',
+    intro:'Somewhere between the sunset and the stars, this was made just for you. Tap below and watch the evening come alive.',
+    quotes:['May your evening be calm, warm, and beautiful.','The stars came out early, just to see you smile.','Let the day go. The night sky is yours now.','Golden skies, a soft breeze, and a quiet smile. Perfect evening.']
+  }
+};
+var G=GREET[part];
+document.title=G.title;
+document.getElementById('sub').textContent=G.sub;
+document.getElementById('introtext').textContent=G.intro;
+document.getElementById('tap').textContent=G.btn;
+
+// greeting letters, staggered rise-in
+(function(){
+  var gm=document.getElementById('gm');
+  G.gm.split('').forEach(function(ch,i){
+    var s=document.createElement('span');
+    s.textContent=ch===' ' ? '\u00A0' : ch;
+    s.style.transitionDelay=(0.9+i*0.07)+'s';
+    gm.appendChild(s);
+  });
+})();
+
 // stars
 (function(){
   for(var i=0;i<80;i++){
@@ -231,9 +317,9 @@ animation:pulse 2s infinite ease-in-out;transition:transform .2s}
     sh.classList.remove('go');void sh.offsetWidth;sh.classList.add('go');
   }
   setTimeout(go,2500);
-  setInterval(function(){if(!document.body.classList.contains('morning')){go();}},7000);
+  setInterval(function(){if(part==='evening'||!document.body.classList.contains('morning')){go();}},7000);
 })();
-// sparkles
+// sparkles / fireflies
 (function(){
   for(var i=0;i<14;i++){
     var s=document.createElement('div');s.className='spark';
@@ -242,20 +328,32 @@ animation:pulse 2s infinite ease-in-out;transition:transform .2s}
     document.body.appendChild(s);
   }
 })();
-var quotes=[
-  'May your day be as lovely as your smile.',
-  'Rise and shine. The world is brighter with you in it.',
-  'Every sunrise is a new page. Make today beautiful.',
-  'Sending you sunshine and a pocketful of smiles.'
-];
+// drifting petals for the afternoon
+(function(){
+  for(var i=0;i<9;i++){
+    var p=document.createElement('div');p.className='petal';
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.animationDuration=(9+Math.random()*7)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    var sc=.7+Math.random()*.7;p.style.width=p.style.height=(15*sc)+'px';
+    document.body.appendChild(p);
+  }
+})();
+
+var quotes=G.quotes;
 var qi=0,qel=document.getElementById('quote');
 function nextQuote(){
   qel.style.opacity=0;
   setTimeout(function(){qel.textContent=quotes[qi];qel.style.opacity=.95;qi=(qi+1)%quotes.length;},600);
 }
 document.getElementById('tap').addEventListener('click',function(){
-  document.body.classList.add('morning');
-  setTimeout(function(){document.body.classList.add('day');},2600);
+  if(part==='evening'){
+    document.body.classList.add('dusk');
+    setTimeout(function(){document.body.classList.remove('dusk');document.body.classList.add('night2');},4200);
+  }else{
+    document.body.classList.add('morning');
+    setTimeout(function(){document.body.classList.add('day');},2600);
+  }
   setTimeout(nextQuote,3600);
   setInterval(nextQuote,6500);
 });
