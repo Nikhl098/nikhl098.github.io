@@ -3,274 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Aarav weds Ananya</title>
+<title>Aarav Weds Ananya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --cream:#faf6ef; --ivory:#f3ecdf; --gold:#b8894a; --gold-soft:#d4b48a;
-  --blush:#e8c8c3; --ink:#4a3b31; --ink-soft:#8a7668;
-}
+:root{--ivory:#f6ece5;--maroon:#7a1f2b;--maroon-deep:#5e1620;--gold:#c3a05c;--gold-soft:#dcc397;--ink:#3f3430;--grey:#9b8b84}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;overflow-x:hidden}
+body{background:var(--ivory);color:var(--ink);font-family:'Jost',sans-serif;overflow-x:hidden}
 .serif{font-family:'Cormorant Garamond',serif}
-.script{font-family:'Great Vibes',cursive}
-.eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:.68rem;color:var(--gold);font-weight:500}
-
-/* ---------- Pull to reveal ---------- */
-#veil{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#f7f1e6,#efe3d2);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-  transition:transform 1.1s cubic-bezier(.7,0,.2,1),opacity .9s ease .15s}
-#veil.open{transform:translateY(-100%);opacity:0;pointer-events:none}
-#veil .eyebrow{animation:fadeIn 1.2s ease both}
-#veil h1{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,10vw,4rem);color:var(--ink);font-weight:400;animation:fadeIn 1.2s .3s ease both}
-#pullZone{position:relative;width:120px;height:230px;touch-action:none;animation:fadeIn 1.2s .6s ease both}
-#ribbon{position:absolute;left:50%;top:0;width:2px;height:150px;background:linear-gradient(var(--gold-soft),var(--gold));transform:translateX(-50%)}
-#tassel{position:absolute;left:50%;top:140px;transform:translate(-50%,0);width:44px;height:64px;cursor:grab;transition:transform .15s ease-out}
-#tassel:active{cursor:grabbing}
-#tassel .knot{width:16px;height:16px;border-radius:50%;background:var(--gold);margin:0 auto}
-#tassel .threads{width:34px;height:44px;margin:2px auto 0;border-radius:4px 4px 16px 16px;
-  background:repeating-linear-gradient(90deg,var(--gold) 0 2px,var(--gold-soft) 2px 4px)}
-#pullHint{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#veil .hint-hand{font-size:1.3rem;animation:bob 2.2s ease-in-out infinite}
-
-/* ---------- Shared section ---------- */
-section{padding:72px 24px;max-width:560px;margin:0 auto;text-align:center;position:relative}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.caps{letter-spacing:.38em;text-transform:uppercase;font-size:.62rem;color:var(--grey);font-weight:400}
+h2.big{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2.15rem;color:var(--maroon);margin-top:8px}
+section{padding:64px 22px;max-width:540px;margin:0 auto;text-align:center;position:relative}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
-.divider{width:72px;height:1px;background:var(--gold-soft);margin:18px auto;position:relative}
-.divider::after{content:'';position:absolute;left:50%;top:-3px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:var(--gold)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border:1px solid var(--gold);border-radius:999px;
-  color:var(--gold);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;background:transparent;
-  transition:background .3s,color .3s;cursor:pointer;font-family:'Jost',sans-serif}
-.btn:active,.btn:hover{background:var(--gold);color:#fff}
-
-/* ---------- Hero ---------- */
-#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:88px}
-#hero .frame{border:1px solid var(--gold-soft);border-radius:200px 200px 18px 18px;padding:34px 22px 30px;position:relative;background:#fffdf8}
-#hero .frame::before{content:'';position:absolute;inset:7px;border:1px solid rgba(184,137,74,.35);border-radius:inherit;pointer-events:none}
-#hero img{width:100%;border-radius:160px 160px 12px 12px;display:block}
-#hero .names{font-family:'Great Vibes',cursive;font-size:clamp(2.8rem,11vw,3.8rem);margin:22px 0 4px;color:var(--ink)}
-#hero .amp{color:var(--gold);font-size:.6em}
-#hero .date{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:.14em;color:var(--ink-soft)}
-.petal{position:fixed;top:-40px;z-index:50;pointer-events:none;background:var(--blush);border-radius:150% 0 150% 0;opacity:.7;animation:fall linear infinite}
+.corner-rose{position:fixed;width:130px;opacity:.5;pointer-events:none;z-index:1}
+.petal{position:fixed;top:-30px;z-index:60;pointer-events:none;border-radius:150% 0 150% 0;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border:1px solid var(--maroon);border-radius:999px;color:var(--maroon);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;background:transparent;cursor:pointer;font-family:'Jost',sans-serif}
+.pill-btn.solid{background:var(--maroon);color:#fff}
 
-/* ---------- Countdown ---------- */
-#countdown .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 30px}
-#countdown .cell{background:#fffdf8;border:1px solid rgba(184,137,74,.3);border-radius:14px;padding:16px 4px}
-#countdown .num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--ink)}
-#countdown .lbl{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+/* ===== Book cover ===== */
+#book{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;background:radial-gradient(120% 100% at 50% 0%,#faf1ea,#f3e4db);transition:opacity .8s ease .35s,visibility 0s 1.2s}
+#book.open{opacity:0;visibility:hidden}
+.book-card{width:min(74vw,300px);aspect-ratio:5/7;background:linear-gradient(155deg,#86252f,#5e1620);border-radius:10px 16px 16px 10px;position:relative;cursor:pointer;box-shadow:0 30px 60px rgba(94,22,32,.35),inset 4px 0 10px rgba(0,0,0,.25);transition:transform 1s cubic-bezier(.7,0,.2,1);transform-origin:left center}
+#book.open .book-card{transform:perspective(1200px) rotateY(-160deg)}
+.book-frame{position:absolute;inset:14px;border:1.5px solid var(--gold);border-radius:6px 12px 12px 6px}
+.book-frame::before{content:'';position:absolute;inset:5px;border:1px solid rgba(195,160,92,.55);border-radius:inherit}
+.book-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px}
+.monogram{width:74px;height:74px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:1.9rem;color:var(--gold)}
+.monogram.sm{width:44px;height:44px;font-size:1.15rem}
+.book-title{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.3em;font-weight:600}
+.book-sub{color:var(--gold-soft);letter-spacing:.4em;font-size:.55rem;text-transform:uppercase}
+.tap-hint{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--grey)}
+.tap-hint .ring{width:26px;height:26px;border:1.5px solid var(--grey);border-radius:50%;position:relative;animation:pulse 2s infinite}
+.tap-hint .ring::after{content:'';position:absolute;inset:8px;background:var(--grey);border-radius:50%}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.5}}
 
-/* ---------- Festivities ---------- */
+/* ===== Main invitation card ===== */
+#main-card{padding-top:40px}
+.invite-card{background:#fdfaf6;border-radius:170px 170px 18px 18px;border:1px solid rgba(195,160,92,.5);box-shadow:0 20px 50px rgba(122,31,43,.08);overflow:hidden;position:relative}
+.arch-photo{width:100%;aspect-ratio:1/1.05;object-fit:cover;display:block;border-radius:170px 170px 0 0;filter:grayscale(1) contrast(.95) brightness(1.05);opacity:.92;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.invite-body{padding:6px 26px 40px;margin-top:-60px;position:relative}
+.invite-body .monogram{margin:-4px auto 14px;background:#fdfaf6}
+.names{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2.7rem;color:var(--maroon);line-height:1.15;margin-top:10px}
+.names .amp{font-family:'Great Vibes',cursive;color:var(--gold);font-size:1.6rem;display:block;margin:2px 0}
+.parents{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);line-height:1.9;margin-top:2px}
+.request{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--ink);margin-top:18px;line-height:1.6}
+.scroll-hint{margin-top:26px;color:var(--grey);letter-spacing:.38em;font-size:.58rem;text-transform:uppercase}
+.scroll-hint::after{content:'⌄';display:block;font-size:1rem;margin-top:4px;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ===== Save the date scroll ===== */
+.scroll-wrap{position:relative;width:min(84vw,330px);margin:26px auto 0;touch-action:none}
+.rod{height:16px;border-radius:999px;background:linear-gradient(#e6cf9a,#b98f45);box-shadow:0 3px 8px rgba(0,0,0,.18),inset 0 2px 3px #f4e3b8;position:relative;z-index:3}
+.rod::before,.rod::after{content:'';position:absolute;top:1px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4e3b8,#a87f38)}
+.rod::before{left:-4px}.rod::after{right:-4px}
+.paper{background:#fdfaf6;border-left:1px solid rgba(195,160,92,.4);border-right:1px solid rgba(195,160,92,.4);margin:0 10px;height:0;overflow:hidden;position:relative;transition:height .12s ease-out;box-shadow:inset 0 -12px 20px -14px rgba(122,31,43,.15)}
+.paper-inner{padding:22px 14px 26px;opacity:0;transition:opacity .4s}
+.scroll-wrap.unrolled .paper-inner{opacity:1}
+.paper .dow{letter-spacing:.4em;font-size:.6rem;color:var(--grey);text-transform:uppercase}
+.paper .day{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3.6rem;color:var(--maroon);line-height:1}
+.paper .month{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--maroon)}
+.paper .year{letter-spacing:.5em;font-size:.66rem;color:var(--grey)}
+.paper .time{font-size:.7rem;letter-spacing:.12em;color:var(--ink);margin-top:10px}
+.paper .rose{position:absolute;right:8px;bottom:8px;font-size:1.2rem;opacity:.8}
+.rod.bottom{cursor:grab;position:absolute;left:0;right:0;z-index:4}
+.tassel{position:absolute;left:50%;transform:translateX(-50%);top:14px;width:26px;z-index:2}
+.tassel .cap{height:8px;width:10px;margin:0 auto;background:var(--gold);border-radius:2px}
+.tassel .skirt{height:42px;width:22px;margin:0 auto;background:repeating-linear-gradient(90deg,var(--maroon) 0 2px,#a04753 2px 4px);border-radius:3px 3px 11px 11px}
+.see-you{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;margin-top:34px;color:var(--ink)}
+.countline{margin:16px 0 24px;font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--maroon)}
+.countline b{font-weight:600}
+.countline span{font-family:'Jost',sans-serif;font-size:.58rem;letter-spacing:.2em;color:var(--grey);text-transform:uppercase}
+.countline em{font-style:normal;color:var(--gold-soft);margin:0 6px}
+
+/* ===== Festivities ===== */
 #festivities{max-width:none;padding-left:0;padding-right:0}
-#festivities .inner{max-width:560px;margin:0 auto;padding:0 24px}
-#carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px 12px;scrollbar-width:none}
+#festivities .head{max-width:540px;margin:0 auto;padding:0 22px}
+#carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 10px;scrollbar-width:none}
 #carousel::-webkit-scrollbar{display:none}
-.fcard{flex:0 0 78%;scroll-snap-align:center;background:#fffdf8;border:1px solid rgba(184,137,74,.3);
-  border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 14px 34px rgba(74,59,49,.08)}
-.fcard img{width:100%;aspect-ratio:3/3.1;object-fit:cover;display:block}
-.fcard .body{padding:18px 18px 22px}
-.fcard h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600}
-.fcard p{font-size:.82rem;color:var(--ink-soft);margin-top:6px;line-height:1.6}
-.dots{display:flex;gap:8px;justify-content:center;padding:8px 0 4px}
-.dots span{width:6px;height:6px;border-radius:50%;background:var(--gold-soft);opacity:.4;transition:.3s}
-.dots span.on{opacity:1;transform:scale(1.3)}
+.fcard{flex:0 0 74%;max-width:300px;scroll-snap-align:center;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 16px 36px rgba(122,31,43,.10);text-align:center}
+.fcard .band{width:100%;aspect-ratio:1/.72;object-fit:cover;display:block}
+.fcard .fbody{padding:16px 16px 22px}
+.fcard .when{font-size:.6rem;letter-spacing:.28em;color:var(--grey);text-transform:uppercase}
+.fcard h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;color:var(--maroon);margin:4px 0 2px}
+.fcard .where{font-size:.74rem;color:var(--grey)}
+.dress{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border:1px solid #eee;border-radius:999px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.dress i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.dots{display:flex;gap:7px;justify-content:center;padding:10px 0 2px}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--maroon);opacity:.22;transition:.3s}
+.dots span.on{opacity:1;width:16px;border-radius:999px}
+.swipe-hint{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin-top:8px}
 
-/* ---------- Story ---------- */
-.moment{display:flex;gap:18px;align-items:center;text-align:left;margin-top:30px}
-.moment:nth-child(even){flex-direction:row-reverse;text-align:right}
-.moment img{width:42%;border-radius:16px;border:1px solid rgba(184,137,74,.3)}
-.moment h4{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600}
-.moment .when{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
-.moment p{font-size:.82rem;color:var(--ink-soft);line-height:1.65;margin-top:6px}
+/* ===== Story ===== */
+#story-cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 10px;scrollbar-width:none}
+#story-cards::-webkit-scrollbar{display:none}
+.scard{flex:0 0 70%;max-width:270px;scroll-snap-align:center}
+.scard .ph{border-radius:140px 140px 14px 14px;overflow:hidden;position:relative;box-shadow:0 16px 34px rgba(63,52,48,.14)}
+.scard img{width:100%;aspect-ratio:3/3.8;object-fit:cover;display:block;filter:grayscale(1) contrast(.95)}
+.scard .cap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:999px;padding:8px 18px;font-family:'Great Vibes',cursive;font-size:1.05rem;color:var(--maroon);white-space:nowrap}
+.scard .when{margin-top:14px;font-size:.6rem;letter-spacing:.3em;color:var(--grey);text-transform:uppercase}
+#story-wrap{max-width:none;padding-left:0;padding-right:0}
+#story-wrap .head{max-width:540px;margin:0 auto;padding:0 22px}
 
-/* ---------- Venue & RSVP ---------- */
-#venue .card{background:#fffdf8;border:1px solid rgba(184,137,74,.3);border-radius:22px;padding:30px 22px;margin-top:24px}
-#venue h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600}
-#venue p{font-size:.85rem;color:var(--ink-soft);margin:8px 0 20px;line-height:1.7}
-#rsvp{padding-bottom:110px}
-#rsvp .script{font-size:2.4rem;color:var(--gold)}
-footer{padding:34px;text-align:center;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft)}
-.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,80px);background:var(--ink);color:#fff;
-  padding:12px 22px;border-radius:999px;font-size:.78rem;opacity:0;transition:.4s;z-index:90;white-space:nowrap}
+/* ===== Reach / RSVP ===== */
+.map-card{border-radius:20px;overflow:hidden;box-shadow:0 16px 36px rgba(122,31,43,.10);border:1px solid #efe3da;margin-top:24px;background:#fff}
+.map-card iframe{width:100%;height:230px;border:0;display:block;filter:sepia(.25) saturate(.7)}
+.reach-body{padding:20px 18px 26px}
+.reach-body h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.6rem;color:var(--maroon)}
+.reach-body p{font-size:.78rem;color:var(--grey);margin:6px 0 18px;line-height:1.7}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#rsvp{padding-bottom:100px}
+#rsvp .script{font-family:'Great Vibes',cursive;font-size:2.1rem;color:var(--maroon)}
+footer{padding:34px;text-align:center;font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:var(--grey)}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,80px);background:var(--maroon);color:#fff;padding:12px 22px;border-radius:999px;font-size:.78rem;opacity:0;transition:.4s;z-index:90;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media (min-width:700px){.fcard{flex-basis:62%}}
 </style>
 </head>
 <body>
 
-<!-- Pull to reveal -->
-<div id="veil">
-  <p class="eyebrow">You are warmly invited</p>
-  <h1>Aarav &amp; Ananya</h1>
-  <div id="pullZone">
-    <div id="ribbon"></div>
-    <div id="tassel"><div class="knot"></div><div class="threads"></div></div>
+<!-- Book cover -->
+<div id="book">
+  <div class="book-card" id="bookCard">
+    <div class="book-frame"></div>
+    <div class="book-inner">
+      <div class="monogram">AA</div>
+      <div class="book-title">SHUBH VIVAAH</div>
+      <div class="book-sub">A wedding invitation</div>
+    </div>
   </div>
-  <div class="hint-hand">👆</div>
-  <p id="pullHint">Pull to reveal</p>
+  <div class="tap-hint"><div class="ring"></div><p class="caps">Tap the book to open</p></div>
 </div>
 
-<!-- Hero -->
-<section id="hero">
-  <div class="frame reveal">
-    <p class="eyebrow">Save the date</p>
-    <div class="divider"></div>
-    <img src="hero-couple.jpg" alt="Aarav and Ananya illustration">
-    <h1 class="names">Aarav <span class="amp">&amp;</span> Ananya</h1>
-    <p class="date serif">Friday, 12 February 2027</p>
-    <p style="font-size:.8rem;color:var(--ink-soft);margin-top:8px;letter-spacing:.1em">Raj Vilas Palace, Jaipur</p>
+<!-- Main card -->
+<section id="main-card">
+  <div class="invite-card reveal">
+    <img class="arch-photo" src="bw-couple.jpg" alt="The couple">
+    <div class="invite-body">
+      <div class="monogram sm">AA</div>
+      <p class="caps">Together with their families</p>
+      <h1 class="names">Aarav<span class="amp">&amp;</span>Ananya</h1>
+      <p class="parents">Son of Mr. Rajesh Sharma &amp; Mrs. Sunita Sharma</p>
+      <p class="parents">Daughter of Mr. Vikram Mehta &amp; Mrs. Kavita Mehta</p>
+      <p class="request">request the pleasure of your company<br>at their wedding</p>
+      <p class="scroll-hint">Scroll</p>
+    </div>
   </div>
 </section>
-
-<!-- Countdown -->
-<section id="countdown">
-  <p class="eyebrow reveal">Counting every moment</p>
-  <h2 class="script reveal" style="font-size:2.6rem;margin-top:10px">Until we say forever</h2>
-  <div class="grid reveal">
-    <div class="cell"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
-    <div class="cell"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
-    <div class="cell"><div class="num" id="m">--</div><div class="lbl">Mins</div></div>
-    <div class="cell"><div class="num" id="s">--</div><div class="lbl">Secs</div></div>
+<!-- Save the date -->
+<section id="std">
+  <p class="caps reveal">Save the date</p>
+  <h2 class="big reveal">Pull to Reveal</h2>
+  <div class="scroll-wrap reveal" id="scrollWrap">
+    <div class="rod top"></div>
+    <div class="paper" id="paper">
+      <div class="paper-inner">
+        <p class="dow">Friday</p>
+        <p class="day">12</p>
+        <p class="month">February</p>
+        <p class="year">2027</p>
+        <p class="time">Pheras at 7:00 pm &middot; Raj Vilas Palace</p>
+      </div>
+      <span class="rose">🌹</span>
+    </div>
+    <div class="rod bottom" id="rodBottom">
+      <div class="tassel"><div class="cap"></div><div class="skirt"></div></div>
+    </div>
   </div>
-  <button class="btn reveal" id="icsBtn">Add to calendar</button>
+  <p class="see-you reveal">See you on Friday, 12 February 2027</p>
+  <p class="countline reveal"><b id="cd">--</b> <span>Days</span><em>&middot;</em><b id="ch">--</b> <span>Hrs</span><em>&middot;</em><b id="cm">--</b> <span>Min</span><em>&middot;</em><b id="cs">--</b> <span>Sec</span></p>
+  <button class="pill-btn reveal" id="icsBtn">Add to calendar</button>
 </section>
 
 <!-- Festivities -->
 <section id="festivities">
-  <div class="inner">
-    <p class="eyebrow reveal">Swipe through the celebrations</p>
-    <h2 class="script reveal" style="font-size:2.6rem;margin-top:10px">Wedding Festivities</h2>
+  <div class="head">
+    <p class="caps reveal">Swipe through the celebrations</p>
+    <h2 class="big reveal">Wedding Festivities</h2>
   </div>
   <div id="carousel">
-    <div class="fcard"><img src="fest-haldi.jpg" alt="Haldi"><div class="body">
-      <h3>Haldi</h3><p>Wednesday, 10 February · 10 AM<br>The family courtyard, Jaipur</p></div></div>
-    <div class="fcard"><img src="fest-mehendi.jpg" alt="Mehendi"><div class="body">
-      <h3>Mehendi</h3><p>Wednesday, 10 February · 4 PM<br>Chandra Bagh Lawns</p></div></div>
-    <div class="fcard"><img src="fest-sangeet.jpg" alt="Sangeet"><div class="body">
-      <h3>Sangeet</h3><p>Thursday, 11 February · 7 PM<br>The Durbar Hall, Raj Vilas</p></div></div>
-    <div class="fcard"><img src="fest-wedding.jpg" alt="Wedding"><div class="body">
-      <h3>The Wedding</h3><p>Friday, 12 February · 7 PM<br>Raj Vilas Palace, Jaipur</p></div></div>
-    <div class="fcard"><img src="fest-reception.jpg" alt="Reception"><div class="body">
-      <h3>Reception</h3><p>Saturday, 13 February · 7 PM<br>The Grand Ballroom, Raj Vilas</p></div></div>
+    <div class="fcard"><img class="band" src="fest-haldi.jpg" alt="Haldi"><div class="fbody">
+      <p class="when">Wed &middot; 10 Feb &middot; 10:00 AM</p><h3>Haldi</h3><p class="where">Garden Lawns, Raj Vilas Palace</p>
+      <span class="dress"><i style="background:#f2c94c"></i>Wear yellow</span></div></div>
+    <div class="fcard"><img class="band" src="fest-mehendi.jpg" alt="Mehendi"><div class="fbody">
+      <p class="when">Wed &middot; 10 Feb &middot; 4:00 PM</p><h3>Mehendi</h3><p class="where">Chandra Bagh Lawns</p>
+      <span class="dress"><i style="background:#5f7a4e"></i>Shades of green</span></div></div>
+    <div class="fcard"><img class="band" src="fest-sangeet.jpg" alt="Sangeet"><div class="fbody">
+      <p class="when">Thu &middot; 11 Feb &middot; 7:00 PM</p><h3>Sangeet</h3><p class="where">The Durbar Hall, Raj Vilas</p>
+      <span class="dress"><i style="background:#7a4a6e"></i>Shimmer &amp; sparkle</span></div></div>
+    <div class="fcard"><img class="band" src="fest-wedding.jpg" alt="Pheras"><div class="fbody">
+      <p class="when">Fri &middot; 12 Feb &middot; 7:00 PM</p><h3>Pheras</h3><p class="where">Raj Vilas Palace, Jaipur</p>
+      <span class="dress"><i style="background:#7a1f2b"></i>Maroon &amp; gold</span></div></div>
+    <div class="fcard"><img class="band" src="fest-reception.jpg" alt="Reception"><div class="fbody">
+      <p class="when">Sat &middot; 13 Feb &middot; 7:00 PM</p><h3>Reception</h3><p class="where">The Grand Ballroom, Raj Vilas</p>
+      <span class="dress"><i style="background:#2c3a5e"></i>Evening formals</span></div></div>
   </div>
   <div class="dots" id="dots"></div>
+  <p class="swipe-hint">Swipe to see every function</p>
 </section>
 
-<!-- Our Story -->
-<section id="story">
-  <p class="eyebrow reveal">Moments</p>
-  <h2 class="script reveal" style="font-size:2.6rem;margin-top:10px">Our Story</h2>
-  <div class="moment reveal">
-    <img src="story-1.jpg" alt="First meeting">
-    <div><p class="when">Winter 2022</p><h4>The first hello</h4>
-      <p>A crowded cafe, one shared table, and a conversation that neither of us wanted to end.</p></div>
+<!-- Story -->
+<section id="story-wrap">
+  <div class="head">
+    <p class="caps reveal">Moments</p>
+    <h2 class="big reveal">Our Story</h2>
   </div>
-  <div class="moment reveal">
-    <img src="story-2.jpg" alt="Falling in love">
-    <div><p class="when">Monsoon 2024</p><h4>Falling, slowly</h4>
-      <p>Long walks, one umbrella, and a hundred small reasons to keep choosing each other.</p></div>
+  <div id="story-cards">
+    <div class="scard"><div class="ph"><img src="bw-stairs.jpg" alt="First hello"><span class="cap">Racing up together</span></div><p class="when">Winter 2022 &middot; the first hello</p></div>
+    <div class="scard"><div class="ph"><img src="bw-umbrella.jpg" alt="Falling in love"><span class="cap">One umbrella, two hearts</span></div><p class="when">Monsoon 2024 &middot; falling, slowly</p></div>
+    <div class="scard"><div class="ph"><img src="bw-proposal.jpg" alt="The proposal"><span class="cap">She said yes</span></div><p class="when">Spring 2026 &middot; forever begins</p></div>
   </div>
-  <div class="moment reveal">
-    <img src="story-3.jpg" alt="The proposal">
-    <div><p class="when">Spring 2026</p><h4>She said yes</h4>
-      <p>Under the same arch where we first met, he asked. Forever began with a yes.</p></div>
-  </div>
+  <div class="dots" id="sdots"></div>
+  <p class="swipe-hint">Swipe to see more</p>
 </section>
 
-<!-- Venue -->
-<section id="venue">
-  <p class="eyebrow reveal">Where</p>
-  <h2 class="script reveal" style="font-size:2.6rem;margin-top:10px">The Venue</h2>
-  <div class="card reveal">
-    <h3>Raj Vilas Palace</h3>
-    <p>Goner Road, Jaipur, Rajasthan<br>Guest rooms blocked under "Aarav weds Ananya"</p>
-    <a class="btn" href="https://maps.google.com/?q=Raj+Vilas+Palace+Jaipur" target="_blank" rel="noopener">Open in Maps</a>
+<!-- How to reach -->
+<section id="reach">
+  <p class="caps reveal">Location</p>
+  <h2 class="big reveal">How to Reach</h2>
+  <div class="map-card reveal">
+    <iframe loading="lazy" src="https://maps.google.com/maps?q=Raj%20Vilas%20Palace%20Jaipur&z=14&output=embed" title="Map"></iframe>
+    <div class="reach-body">
+      <h3>Raj Vilas Palace</h3>
+      <p>Amer Road, near Jal Mahal, Jaipur, Rajasthan</p>
+      <div class="btn-row">
+        <a class="pill-btn solid" href="https://maps.google.com/?q=Raj+Vilas+Palace+Jaipur" target="_blank" rel="noopener">Get directions</a>
+        <button class="pill-btn" id="copyAddr">Copy address</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- RSVP -->
 <section id="rsvp">
-  <p class="script reveal">We can't wait to celebrate with you</p>
-  <div class="divider reveal"></div>
-  <button class="btn reveal" id="rsvpBtn">RSVP on WhatsApp</button>
+  <p class="script reveal">We can&rsquo;t wait to celebrate with you</p>
+  <p class="caps reveal" style="margin:14px 0 20px">Kindly respond by 1 February 2027</p>
+  <button class="pill-btn solid reveal" id="rsvpBtn">RSVP on WhatsApp</button>
 </section>
 
-<footer>Aarav &amp; Ananya · 12 · 02 · 2027</footer>
+<footer>AA &middot; Aarav &amp; Ananya &middot; 12.02.2027</footer>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== Pull to reveal ===== */
-(function(){
-  var veil=document.getElementById('veil'),tassel=document.getElementById('tassel'),
-      ribbon=document.getElementById('ribbon'),hint=document.getElementById('pullHint'),
-      startY=null,dy=0;
-  function open(){veil.classList.add('open');document.body.style.overflow='';}
-  document.body.style.overflow='hidden';
-  function move(y){if(startY===null)return;dy=Math.max(0,Math.min(170,y-startY));
-    tassel.style.transform='translate(-50%,'+dy+'px)';
-    ribbon.style.height=(150+dy)+'px';
-    if(dy>120)open();}
-  tassel.addEventListener('pointerdown',function(e){startY=e.clientY;tassel.setPointerCapture(e.pointerId);});
-  tassel.addEventListener('pointermove',function(e){move(e.clientY);});
-  tassel.addEventListener('pointerup',function(){startY=null;
-    tassel.style.transform='translate(-50%,0)';ribbon.style.height='150px';});
-  veil.addEventListener('click',function(e){if(e.target===veil)open();});
-  hint.addEventListener('click',open);
-})();
+/* Book open */
+document.getElementById('bookCard').addEventListener('click',function(){
+  document.getElementById('book').classList.add('open');});
 
-/* ===== Petals ===== */
-(function(){for(var i=0;i<10;i++){var p=document.createElement('div');p.className='petal';
-  var s=8+Math.random()*10;p.style.width=s+'px';p.style.height=s+'px';
-  p.style.left=Math.random()*100+'vw';p.style.animationDuration=(9+Math.random()*8)+'s';
-  p.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(p);}})();
+/* Petals */
+(function(){var cols=['#e9c6c6','#dcc397','#f2d8d3'];for(var i=0;i<12;i++){var p=document.createElement('div');p.className='petal';var s=7+Math.random()*9;p.style.width=s+'px';p.style.height=s+'px';p.style.left=Math.random()*100+'vw';p.style.background=cols[i%3];p.style.opacity=.55+Math.random()*.3;p.style.animationDuration=(9+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(p);}})();
 
-/* ===== Reveal on scroll ===== */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+/* Reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 
-/* ===== Countdown ===== */
-var target=new Date('2027-02-12T19:00:00+05:30').getTime();
-function tick(){var t=target-Date.now();if(t<0)t=0;
-  var d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
-  document.getElementById('d').textContent=d;document.getElementById('h').textContent=('0'+h).slice(-2);
-  document.getElementById('m').textContent=('0'+m).slice(-2);document.getElementById('s').textContent=('0'+s).slice(-2);}
-tick();setInterval(tick,1000);
-
-/* ===== Add to calendar (.ics) ===== */
-document.getElementById('icsBtn').addEventListener('click',function(){
-  var ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
-    'DTSTART:20270212T133000Z','DTEND:20270213T000000Z',
-    'SUMMARY:Aarav weds Ananya','LOCATION:Raj Vilas Palace, Jaipur',
-    'DESCRIPTION:Wedding ceremony of Aarav and Ananya',
-    'END:VEVENT','END:VCALENDAR'].join('\r\n');
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  a.download='aarav-weds-ananya.ics';a.click();URL.revokeObjectURL(a.href);
-});
-
-/* ===== Carousel dots ===== */
-(function(){var c=document.getElementById('carousel'),dots=document.getElementById('dots'),
-  cards=c.children;
-  for(var i=0;i<cards.length;i++){var s=document.createElement('span');if(i===0)s.className='on';dots.appendChild(s);}
-  c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/(cards[0].offsetWidth+16));
-    Array.prototype.forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);});});
+/* Pull-to-reveal scroll */
+(function(){var wrap=document.getElementById('scrollWrap'),paper=document.getElementById('paper'),rod=document.getElementById('rodBottom');
+  var MAX=210,open=0,dragging=false,startY=0,startOpen=0;
+  function render(){paper.style.height=(open*MAX)+'px';rod.style.transform='translateY('+(open*MAX)+'px)';
+    if(open>.55)wrap.classList.add('unrolled');}
+  render();
+  rod.addEventListener('pointerdown',function(e){dragging=true;startY=e.clientY;startOpen=open;rod.setPointerCapture(e.pointerId);});
+  rod.addEventListener('pointermove',function(e){if(!dragging)return;open=Math.max(0,Math.min(1,startOpen+(e.clientY-startY)/MAX));render();});
+  rod.addEventListener('pointerup',function(){dragging=false;if(open>.35){open=1}else{open=0}render();});
+  wrap.addEventListener('click',function(e){if(e.target.closest('#rodBottom'))return;if(open<1){open=1;render();}});
 })();
 
-/* ===== RSVP (wire the family WhatsApp number when details are final) ===== */
-var RSVP_NUMBER=''; /* e.g. 91XXXXXXXXXX */
+/* Countdown */
+var target=new Date('2027-02-12T19:00:00+05:30').getTime();
+function tick(){var t=Math.max(0,target-Date.now());
+  document.getElementById('cd').textContent=Math.floor(t/864e5);
+  document.getElementById('ch').textContent=('0'+Math.floor(t/36e5%24)).slice(-2);
+  document.getElementById('cm').textContent=('0'+Math.floor(t/6e4%60)).slice(-2);
+  document.getElementById('cs').textContent=('0'+Math.floor(t/1e3%60)).slice(-2);}
+tick();setInterval(tick,1000);
+
+/* ICS */
+document.getElementById('icsBtn').addEventListener('click',function(){
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270212T133000Z','DTEND:20270213T000000Z','SUMMARY:Aarav Weds Ananya','LOCATION:Raj Vilas Palace, Jaipur','DESCRIPTION:Wedding ceremony of Aarav and Ananya','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='aarav-weds-ananya.ics';a.click();URL.revokeObjectURL(a.href);});
+
+/* Carousel dots (both) */
+function dots(carId,dotsId){var c=document.getElementById(carId),d=document.getElementById(dotsId);
+  for(var i=0;i<c.children.length;i++){var s=document.createElement('span');if(i===0)s.className='on';d.appendChild(s);}
+  c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/(c.children[0].offsetWidth+16));
+    Array.prototype.forEach.call(d.children,function(x,j){x.classList.toggle('on',j===i);});});}
+dots('carousel','dots');dots('story-cards','sdots');
+
+/* Copy address + RSVP */
+var toast=document.getElementById('toast');
+function showToast(m){toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2400);}
+document.getElementById('copyAddr').addEventListener('click',function(){
+  if(navigator.clipboard){navigator.clipboard.writeText('Raj Vilas Palace, Amer Road, near Jal Mahal, Jaipur, Rajasthan');}
+  showToast('Address copied');});
+var RSVP_NUMBER='';
 document.getElementById('rsvpBtn').addEventListener('click',function(){
-  var t=document.getElementById('toast');
-  if(RSVP_NUMBER){window.open('https://wa.me/'+RSVP_NUMBER+'?text='+encodeURIComponent('Count me in for Aarav & Ananya\'s wedding!'),'_blank');}
-  else{t.textContent='RSVP opens once the family number is added';t.classList.add('show');
-    setTimeout(function(){t.classList.remove('show');},2600);}
-});
+  if(RSVP_NUMBER){window.open('https://wa.me/'+RSVP_NUMBER+'?text='+encodeURIComponent("Count me in for Aarav & Ananya's wedding!"),'_blank');}
+  else showToast('RSVP opens once the family number is added');});
 </script>
 </body>
 </html>
