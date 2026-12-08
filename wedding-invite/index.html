@@ -223,3 +223,54 @@ footer{padding:34px;text-align:center;font-size:.68rem;letter-spacing:.28em;text
   veil.addEventListener('click',function(e){if(e.target===veil)open();});
   hint.addEventListener('click',open);
 })();
+
+/* ===== Petals ===== */
+(function(){for(var i=0;i<10;i++){var p=document.createElement('div');p.className='petal';
+  var s=8+Math.random()*10;p.style.width=s+'px';p.style.height=s+'px';
+  p.style.left=Math.random()*100+'vw';p.style.animationDuration=(9+Math.random()*8)+'s';
+  p.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(p);}})();
+
+/* ===== Reveal on scroll ===== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* ===== Countdown ===== */
+var target=new Date('2027-02-12T19:00:00+05:30').getTime();
+function tick(){var t=target-Date.now();if(t<0)t=0;
+  var d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+  document.getElementById('d').textContent=d;document.getElementById('h').textContent=('0'+h).slice(-2);
+  document.getElementById('m').textContent=('0'+m).slice(-2);document.getElementById('s').textContent=('0'+s).slice(-2);}
+tick();setInterval(tick,1000);
+
+/* ===== Add to calendar (.ics) ===== */
+document.getElementById('icsBtn').addEventListener('click',function(){
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
+    'DTSTART:20270212T133000Z','DTEND:20270213T000000Z',
+    'SUMMARY:Aarav weds Ananya','LOCATION:Raj Vilas Palace, Jaipur',
+    'DESCRIPTION:Wedding ceremony of Aarav and Ananya',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download='aarav-weds-ananya.ics';a.click();URL.revokeObjectURL(a.href);
+});
+
+/* ===== Carousel dots ===== */
+(function(){var c=document.getElementById('carousel'),dots=document.getElementById('dots'),
+  cards=c.children;
+  for(var i=0;i<cards.length;i++){var s=document.createElement('span');if(i===0)s.className='on';dots.appendChild(s);}
+  c.addEventListener('scroll',function(){var i=Math.round(c.scrollLeft/(cards[0].offsetWidth+16));
+    Array.prototype.forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);});});
+})();
+
+/* ===== RSVP (wire the family WhatsApp number when details are final) ===== */
+var RSVP_NUMBER=''; /* e.g. 91XXXXXXXXXX */
+document.getElementById('rsvpBtn').addEventListener('click',function(){
+  var t=document.getElementById('toast');
+  if(RSVP_NUMBER){window.open('https://wa.me/'+RSVP_NUMBER+'?text='+encodeURIComponent('Count me in for Aarav & Ananya\'s wedding!'),'_blank');}
+  else{t.textContent='RSVP opens once the family number is added';t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},2600);}
+});
+</script>
+</body>
+</html>
