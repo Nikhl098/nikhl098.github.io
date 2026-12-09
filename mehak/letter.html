@@ -3,52 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Letter — For Mehak</title>
+<title>Letter — for Mehak</title>
 <meta name="description" content="A short letter.">
-<meta name="theme-color" content="#f7f2ea">
+<meta name="theme-color" content="#f7f0f4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="light">
+<div class="prog" id="prog"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<nav class="nav" aria-label="Pages">
-  <a href="index.html">Home</a>
-  <span class="dot" aria-hidden="true"></span>
-  <a href="her.html">Her</a>
-  <span class="dot" aria-hidden="true"></span>
-  <a href="letter.html" aria-current="page">Letter</a>
-  <span class="dot" aria-hidden="true"></span>
-  <a href="notes.html">Notes</a>
-</nav>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="index.html">Mehak<span>for you</span></a>
+  <nav class="links" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="her.html">Her</a>
+    <a class="on" href="letter.html" aria-current="page">Letter</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+</div></header>
 
 <main>
-  <section class="letter">
-    <div class="wrap narrow">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <!-- ================= THE LETTER — edit only this block ================= -->
-      <article class="paper rv">
-        <p>Hi Mehak,</p>
-        <p>I wanted to make you something that isn't just another message in a chat window. So here it is: a few quiet pages, a little light, and no noise.</p>
-        <p>You make ordinary days feel lighter, and you do it without trying. I notice it more than I say it.</p>
-        <p>This is my way of saying it.</p>
-        <span class="sig">Nikhil</span>
-      </article>
-      <!-- ================= end of the letter ================= -->
-
-    </div>
-  </section>
+<section class="letter-sec">
+  <div class="wrap">
+    <article class="paper rv">
+      <p class="hi" style="--i:0">Hi Mehak,</p>
+      <p style="--i:1">I wanted to make you something that isn't just another message in a chat window. So here it is: a few quiet pages, a little light, and no noise.</p>
+      <p style="--i:2">You make ordinary days feel lighter, and you do it without trying. I notice it more than I say it.</p>
+      <p style="--i:3">This is my way of saying it.</p>
+      <p class="sig">Nikhil</p>
+      <span class="sig-line" aria-hidden="true"></span>
+    </article>
+  </div>
+</section>
 </main>
 
-<footer class="foot">made for Mehak &nbsp;·&nbsp; <a href="https://nikhl098.github.io/" target="_blank" rel="noopener">nikhil</a></footer>
+<footer class="foot wrap">
+  <span>made for Mehak <span class="dot">&middot;</span> <a href="https://nikhl098.github.io/">nikhil</a></span>
+  <span><a href="notes.html">notes</a></span>
+</footer>
 
-<audio id="bgm" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Gymnopedie_No._1..ogg" loop preload="none"></audio>
-<button class="music-btn" id="music" type="button" aria-pressed="false" aria-label="Play music">
-  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+<audio id="bgm" loop preload="auto"><source src="12-music.mp3" type="audio/mpeg"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b7/Gymnopedie_No._1..ogg/Gymnopedie_No._1..ogg.mp3" type="audio/mpeg"></audio>
+<button class="audio" id="audio" type="button" aria-pressed="false" aria-label="Play music">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="audio-label">music</span>
 </button>
-
 <script src="site.js"></script>
 </body>
 </html>
