@@ -3,73 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Her — For Mehak</title>
-<meta name="description" content="Photographs.">
-<meta name="theme-color" content="#f7f2ea">
+<title>Her — for Mehak</title>
+<meta name="description" content="A few frames, in her own words where she left them.">
+<meta name="theme-color" content="#f7f0f4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="light">
+<div class="prog" id="prog"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<nav class="nav" aria-label="Pages">
-  <a href="index.html">Home</a>
-  <span class="dot" aria-hidden="true"></span>
-  <a href="her.html" aria-current="page">Her</a>
-  <span class="dot" aria-hidden="true"></span>
-  <a href="letter.html">Letter</a>
-  <span class="dot" aria-hidden="true"></span>
-  <a href="notes.html">Notes</a>
-</nav>
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="index.html">Mehak<span>for you</span></a>
+  <nav class="links" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a class="on" href="her.html" aria-current="page">Her</a>
+    <a href="letter.html">Letter</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+</div></header>
 
 <main>
-  <header class="page-head">
-    <h1 class="rv">Her</h1>
-    <!-- ✏️ one line under the heading -->
-    <p class="line rv d1">A few frames, in her own words where she left them.</p>
-  </header>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
-  <section class="gallery">
-    <div class="wrap narrow">
-      <div class="shots">
+<header class="page-head">
+  <p class="eyebrow rv">her</p>
+  <h1 class="h2 rv" style="--i:1">Her</h1>
+  <p class="sub rv" style="--i:2">A few frames, in her own words where she left them.</p>
+</header>
 
-        <div class="shot tall rv">
-          <figure><img src="https://drive.google.com/thumbnail?id=1MYe-R3x_W7mgWp8AMFVBLSh3v_L9aAMQ&sz=w1600" alt="Mehak in a saree, black and white portrait with small yellow flowers" loading="lazy"></figure>
-        </div>
-
-        <div class="shot rv">
-          <figure><img src="https://drive.google.com/thumbnail?id=1SLMGxEIZHgDNSUkCANmgpG1Ju6Xuh0Z0&sz=w1600" alt="Mehak seen from behind, facing a red sandstone monument" loading="lazy"></figure>
-        </div>
-
-        <div class="shot rv">
-          <figure><img src="https://drive.google.com/thumbnail?id=1hZq7bKcIaMAnekQFK71SsmS08Mvoq5IS&sz=w1600" alt="Mehak with a white flower tucked in her hair"></figure>
-          <figcaption>“Me and my obsession with flowers.”</figcaption>
-        </div>
-
-        <div class="shot rv">
-          <figure><img src="https://drive.google.com/thumbnail?id=1NjV8Ofomsv5nklddsRGRUCDZRiNU4NxB&sz=w1600" alt="A fit check collage in a floral blue top, daisies in hand" loading="lazy"></figure>
-          <figcaption>“Desi fit, fit check.”</figcaption>
-        </div>
-
-        <div class="shot tall rv">
-          <figure><img src="https://drive.google.com/thumbnail?id=1nBHup7AXz0eKwG8DprWKn0o5ukDDAy0Q&sz=w1600" alt="A Sunday collage: floral blue dress, bougainvillea, pink frame" loading="lazy"></figure>
-          <figcaption>“This is how I spend my Sunday.”</figcaption>
-        </div>
-
-      </div>
-    </div>
-  </section>
+<section class="gal">
+  <div class="wrap gal-grid">
+    <figure class="g g1 rv rv-s" style="margin:0">
+      <div class="ph"><img src="https://drive.google.com/thumbnail?id=1MYe-R3x_W7mgWp8AMFVBLSh3v_L9aAMQ&sz=w1600" alt="Mehak in a saree" width="1000" height="1333" loading="lazy"></div>
+    </figure>
+    <figure class="g g2 rv rv-s" style="margin:0">
+      <div class="ph"><img src="https://drive.google.com/thumbnail?id=1SLMGxEIZHgDNSUkCANmgpG1Ju6Xuh0Z0&sz=w1600" alt="" width="1000" height="1000" loading="lazy"></div>
+    </figure>
+    <figure class="g g3 rv rv-s" style="margin:0">
+      <div class="ph"><img src="https://drive.google.com/thumbnail?id=1hZq7bKcIaMAnekQFK71SsmS08Mvoq5IS&sz=w1600" alt="" width="1000" height="1250" loading="lazy"></div>
+      <figcaption class="cap">&ldquo;Me and my obsession with flowers.&rdquo;</figcaption>
+    </figure>
+    <figure class="g g4 rv rv-s" style="margin:0">
+      <div class="ph"><img src="https://drive.google.com/thumbnail?id=1NjV8Ofomsv5nklddsRGRUCDZRiNU4NxB&sz=w1600" alt="" width="1000" height="667" loading="lazy"></div>
+      <figcaption class="cap">&ldquo;Desi fit, fit check.&rdquo;</figcaption>
+    </figure>
+    <figure class="g g5 rv rv-s" style="margin:0">
+      <div class="ph"><img src="https://drive.google.com/thumbnail?id=1nBHup7AXz0eKwG8DprWKn0o5ukDDAy0Q&sz=w1600" alt="" width="1000" height="750" loading="lazy"></div>
+      <figcaption class="cap">&ldquo;This is how I spend my Sunday.&rdquo;</figcaption>
+    </figure>
+  </div>
+</section>
 </main>
 
-<footer class="foot">made for Mehak &nbsp;·&nbsp; <a href="https://nikhl098.github.io/" target="_blank" rel="noopener">nikhil</a></footer>
+<footer class="foot wrap">
+  <span>made for Mehak <span class="dot">&middot;</span> <a href="https://nikhl098.github.io/">nikhil</a></span>
+  <span><a href="letter.html">the letter</a></span>
+</footer>
 
-<audio id="bgm" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Gymnopedie_No._1..ogg" loop preload="none"></audio>
-<button class="music-btn" id="music" type="button" aria-pressed="false" aria-label="Play music">
-  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+<audio id="bgm" loop preload="auto"><source src="12-music.mp3" type="audio/mpeg"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b7/Gymnopedie_No._1..ogg/Gymnopedie_No._1..ogg.mp3" type="audio/mpeg"></audio>
+<button class="audio" id="audio" type="button" aria-pressed="false" aria-label="Play music">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="audio-label">music</span>
 </button>
-
 <script src="site.js"></script>
 </body>
 </html>
