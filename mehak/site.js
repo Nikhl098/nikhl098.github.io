@@ -153,7 +153,7 @@
     function paint(on) {
       abtn.classList.toggle('playing', !!on);
       abtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (lbl) lbl.textContent = on ? 'pause' : 'music';
+      if (lbl) lbl.textContent = on ? 'pause' : 'tap to play';
     }
     abtn.addEventListener('click', function () {
       if (au.paused) {
