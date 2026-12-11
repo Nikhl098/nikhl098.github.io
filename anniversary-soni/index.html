@@ -301,8 +301,17 @@ section{position:relative;z-index:3;padding:8px 22px 62px}
       entries.forEach(function(e){
         if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, {rootMargin:'0px 0px -12% 0px', threshold:0.12});
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
     items.forEach(function(el){ io.observe(el); });
+
+    var revealAll = function(){
+      if(window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 8){
+        items.forEach(function(el){ el.classList.add('in'); });
+      }
+    };
+    window.addEventListener('scroll', revealAll, {passive:true});
+    window.addEventListener('resize', revealAll);
+    revealAll();
   }
 })();
 </script>
