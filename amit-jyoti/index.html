@@ -151,6 +151,26 @@ body{
   transition:opacity 1.2s cubic-bezier(.22,.8,.24,1) .38s,transform 1.2s cubic-bezier(.22,.8,.24,1) .38s}
 .close.in .from{opacity:1;transform:none}
 
+/* ---------------- sound ---------------- */
+.sound{position:fixed;z-index:40;right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  width:46px;height:46px;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(8,9,11,.62);border:1px solid var(--rule);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  color:var(--paper-dim);cursor:pointer;-webkit-appearance:none;
+  transition:border-color .6s ease,color .6s ease,box-shadow .7s ease,transform .25s ease;
+  opacity:0;animation:soundin 1.1s cubic-bezier(.22,.8,.24,1) 1.5s forwards}
+@keyframes soundin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.sound svg{width:13px;height:13px;display:block}
+.sound .ico-pause{display:none}
+.sound.on{color:var(--amber);border-color:rgba(201,152,94,.5);
+  box-shadow:0 0 0 1px rgba(201,152,94,.1),0 0 24px rgba(201,152,94,.16)}
+.sound.on .ico-play{display:none}
+.sound.on .ico-pause{display:block}
+.sound:active{transform:scale(.93)}
+.sound:focus-visible{outline:1px solid var(--amber);outline-offset:4px}
+
 .unmask{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.16,.84,.24,1)}
 .unmask-outer.in .unmask{clip-path:inset(0 0 0 0)}
 
@@ -167,6 +187,7 @@ body{
   .unmask{clip-path:none;transition:none}
   .close .date i{transform:none;transition:none}
   .close .from{opacity:1;transform:none;transition:none}
+  .sound{animation:none;opacity:1}
 }
 </style>
 <noscript><style>
@@ -181,6 +202,7 @@ body{
 .unmask{clip-path:none}
 .close .date i{transform:none}
 .close .from{opacity:1;transform:none}
+.sound{opacity:1;animation:none}
 </style></noscript>
 </head>
 <body>
@@ -296,6 +318,43 @@ body{
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+})();
+</script>
+<button class="sound" id="sound" type="button" aria-label="Play music" aria-pressed="false">
+  <svg class="ico-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.4 1.5 10 6l-6.6 4.5z" fill="currentColor"/></svg>
+  <svg class="ico-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="3" y="2" width="2" height="8" fill="currentColor"/><rect x="7" y="2" width="2" height="8" fill="currentColor"/></svg>
+</button>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+  var a = document.getElementById('bgm');
+  var b = document.getElementById('sound');
+  if(!a || !b) return;
+  a.volume = 0.32;
+  function setUI(on){
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+  }
+  function start(){ var pr = a.play(); if(pr && pr.catch) pr.catch(function(){}); }
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(a.paused) start(); else a.pause();
+  });
+  a.addEventListener('play', function(){ setUI(true); });
+  a.addEventListener('pause', function(){ setUI(false); });
+  function firstGesture(e){
+    if(b.contains(e.target)) return;
+    if(a.paused) start();
+    document.removeEventListener('pointerdown', firstGesture, true);
+    document.removeEventListener('keydown', firstGesture, true);
+  }
+  document.addEventListener('pointerdown', firstGesture, true);
+  document.addEventListener('keydown', firstGesture, true);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden && !a.paused) a.pause();
+  });
 })();
 </script>
 </body>
