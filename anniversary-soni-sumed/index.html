@@ -3,228 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Happy Anniversary, Soni &amp; Sumed</title>
-<meta name="description" content="A small wish for Soni and Sumed, on their anniversary.">
-<meta property="og:title" content="Happy Anniversary, Soni &amp; Sumed">
-<meta property="og:description" content="A small wish for Soni and Sumed, on their anniversary.">
+<title>Soni &amp; Sumed — 16 December</title>
+<meta name="description" content="A wish for Soni and Sumed, on their anniversary.">
+<meta property="og:title" content="Soni &amp; Sumed — Happy Anniversary">
+<meta property="og:description" content="A wish for Soni and Sumed, on their anniversary.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://nikhl098.github.io/anniversary-soni-sumed/hero.jpg">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="1250">
-<meta name="theme-color" content="#fbf3e6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' x='6' font-size='22'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2a0711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e08a3c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --cream:#fbf3e6;
-  --cream-deep:#f6e8d6;
-  --wine:#4a1020;
-  --wine-soft:#6b2233;
-  --marigold:#c9762b;
-  --marigold-soft:#e0994e;
-  --gold:#b48a4c;
-  --gold-pale:#dcc08a;
+  --night:#2a0711;
+  --night-2:#1d050c;
+  --velvet:#4a1020;
+  --marigold:#e08a3c;
+  --marigold-deep:#c9762b;
+  --gold:#c9a15c;
+  --cream:#f7ecdc;
+  --cream-dim:rgba(247,236,220,.72);
 }
-html{background:var(--cream);-webkit-text-size-adjust:100%}
+html{background:var(--night);-webkit-text-size-adjust:100%}
 body{
-  background:
-    radial-gradient(120% 70% at 50% -8%, #fdeedd 0%, rgba(253,238,221,0) 62%),
-    radial-gradient(90% 50% at 50% 108%, #f7e3cb 0%, rgba(247,227,203,0) 60%),
-    linear-gradient(180deg, #fdf8f0 0%, var(--cream) 45%, #f8ecdc 100%);
-  color:var(--wine);
-  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  font-weight:400;
-  line-height:1.5;
+  background:var(--night);
+  color:var(--cream);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:400;line-height:1.55;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-.grain{
-  position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.055;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.glow{
-  position:fixed;left:50%;top:-14vh;width:130vw;height:70vh;transform:translateX(-50%);
-  pointer-events:none;z-index:0;
-  background:radial-gradient(closest-side, rgba(224,153,78,.28), rgba(224,153,78,0) 72%);
-  animation:drift 16s ease-in-out infinite alternate;
-}
-@keyframes drift{
-  from{transform:translateX(-52%) translateY(0) scale(1)}
-  to{transform:translateX(-48%) translateY(3vh) scale(1.08)}
-}
-.page{
-  position:relative;z-index:1;
-  width:100%;max-width:560px;margin:0 auto;
-  padding:clamp(28px,7vw,46px) clamp(20px,6vw,34px) clamp(40px,9vw,64px);
-}
+.grain{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");}
 
-/* ---------- hero ---------- */
-.eyebrow{
+.page{position:relative;width:100%;max-width:520px;margin:0 auto;overflow:hidden}
+@media (min-width:760px){.page{max-width:560px}}
+
+/* ---------- hero: the photo dissolves into the page ---------- */
+.hero{position:relative}
+.hero .media{position:relative;overflow:hidden}
+.hero .media img{
+  display:block;width:100%;height:auto;
+  transform:translate3d(0,var(--py,0px),0) scale(1.04);
+  will-change:transform;
+}
+.hero .fade{
+  position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:linear-gradient(180deg,rgba(42,7,17,0) 0%,rgba(42,7,17,.55) 46%,#2a0711 88%);
+  pointer-events:none;
+}
+.hero .top{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:clamp(16px,5vw,26px) clamp(18px,5.4vw,28px);
   font-family:'Jost',system-ui,sans-serif;
-  font-size:11px;font-weight:400;letter-spacing:.42em;text-transform:uppercase;
-  color:var(--marigold);text-align:center;padding-left:.42em;
+  font-size:10px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(247,236,220,.8);
+  text-shadow:0 1px 14px rgba(20,4,9,.65);
 }
-.rule{
-  display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;
-  width:100%;max-width:200px;
-}
-.rule span{display:block;height:1px;flex:1;background:linear-gradient(90deg,rgba(180,138,76,0),rgba(180,138,76,.75))}
-.rule span:last-child{background:linear-gradient(270deg,rgba(180,138,76,0),rgba(180,138,76,.75))}
-.rule i{width:5px;height:5px;transform:rotate(45deg);background:var(--gold);display:block;opacity:.85}
+.hero .top .r{letter-spacing:.28em;color:rgba(247,236,220,.62)}
 
-h1{
-  margin-top:18px;text-align:center;font-weight:400;
-  font-size:clamp(40px,12.4vw,60px);line-height:1.02;letter-spacing:-.01em;
+.hero-panel{
+  position:relative;z-index:2;
+  margin-top:-11%;
+  padding:0 clamp(20px,6.2vw,32px) clamp(34px,8vw,44px);
 }
-h1 .l1{display:block;font-weight:300}
-h1 .l2{
-  display:block;font-style:italic;font-weight:500;
-  background:linear-gradient(96deg,#6b2233 0%,#a8552c 42%,#c9762b 62%,#8a3a25 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  padding-bottom:.06em;
+.kicker{
+  font-family:'Jost',system-ui,sans-serif;font-size:10.5px;font-weight:400;
+  letter-spacing:.46em;text-transform:uppercase;color:var(--marigold);
+  padding-left:.46em;
 }
+.names{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.1em .16em;margin-top:.18em}
+.names .soni{
+  font-style:italic;font-weight:400;font-size:clamp(30px,9.2vw,40px);
+  color:#eeb27c;line-height:1;margin-bottom:.62em;
+}
+.names .amp{
+  font-size:clamp(18px,5.4vw,22px);color:var(--gold);line-height:1;
+  margin-bottom:.95em;opacity:.9;
+}
+.names .sumed{
+  font-weight:500;font-size:clamp(54px,18.4vw,86px);line-height:.86;
+  letter-spacing:-.018em;color:var(--cream);
+}
+.hero-note{
+  margin-top:clamp(16px,4.4vw,22px);max-width:24ch;
+  font-size:clamp(15px,4.2vw,17px);font-style:italic;line-height:1.45;
+  color:rgba(247,236,220,.6);
+}
+.date-line{
+  margin-top:clamp(18px,4.6vw,24px);display:flex;align-items:center;gap:12px;
+}
+.date-line span{
+  font-family:'Jost',system-ui,sans-serif;font-size:10.5px;letter-spacing:.4em;
+  text-transform:uppercase;color:rgba(247,236,220,.55);padding-left:.4em;
+}
+.date-line i{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,161,92,.55),rgba(201,161,92,0))}
 
-.frame{
-  position:relative;margin:clamp(24px,6vw,34px) auto 0;
-  width:min(100%,392px);
-  padding:9px;
-  border-radius:210px 210px 16px 16px;
-  background:linear-gradient(160deg,rgba(220,192,138,.95),rgba(180,138,76,.55) 38%,rgba(224,153,78,.75) 72%,rgba(180,138,76,.6));
-  box-shadow:0 26px 50px -28px rgba(74,16,32,.42), 0 2px 10px rgba(74,16,32,.08);
-  opacity:0;transform:translateY(22px) scale(1.015);
-  animation:frameIn 1.5s cubic-bezier(.2,.7,.2,1) .18s forwards;
+/* ---------- the light bands from the hall, carried down the page ---------- */
+.bands{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bands b{
+  position:absolute;top:0;bottom:0;width:1px;display:block;
+  background:linear-gradient(180deg,rgba(224,138,60,0) 0%,rgba(224,138,60,.22) 22%,rgba(224,138,60,.05) 60%,rgba(224,138,60,0) 100%);
+  animation:shimmer 9s ease-in-out infinite;
 }
-@keyframes frameIn{to{opacity:1;transform:none}}
-.frame img{
-  display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 42%;
-  border-radius:202px 202px 8px 8px;
-  transform:scale(1.06);animation:settle 2.6s cubic-bezier(.2,.7,.2,1) .18s forwards;
-}
-@keyframes settle{to{transform:scale(1)}}
-.frame::after{
-  content:"";position:absolute;inset:-9px;border-radius:219px 219px 22px 22px;
-  border:1px solid rgba(180,138,76,.42);pointer-events:none;
-}
-
-.names{
-  margin-top:clamp(22px,5.4vw,28px);text-align:center;
-  font-size:clamp(25px,7.4vw,32px);font-style:italic;font-weight:400;letter-spacing:.02em;
-  color:var(--wine-soft);
-}
-.names .amp{font-style:normal;color:var(--marigold);padding:0 .18em}
-.tagline{
-  margin-top:12px;text-align:center;
-  font-family:'Jost',system-ui,sans-serif;font-size:11.5px;font-weight:300;
-  letter-spacing:.34em;text-transform:uppercase;color:rgba(74,16,32,.5);padding-left:.34em;
-}
+.bands b:nth-child(1){left:9%;animation-delay:0s}
+.bands b:nth-child(2){left:31%;animation-delay:1.4s;opacity:.7}
+.bands b:nth-child(3){left:52%;animation-delay:.7s;opacity:.5}
+.bands b:nth-child(4){left:74%;animation-delay:2.1s;opacity:.8}
+.bands b:nth-child(5){left:91%;animation-delay:1s;opacity:.55}
+@keyframes shimmer{0%,100%{opacity:.25}50%{opacity:.85}}
 
 /* ---------- letter ---------- */
 .letter{
-  margin:clamp(38px,9vw,54px) auto 0;max-width:430px;text-align:center;
-  font-size:clamp(18.5px,4.9vw,21px);line-height:1.72;color:#4d1a26;
+  position:relative;z-index:2;
+  padding:clamp(40px,10vw,58px) clamp(22px,6.4vw,34px) clamp(46px,11vw,64px);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(74,16,32,.75) 0%, rgba(42,7,17,0) 62%),
+    linear-gradient(180deg,#2a0711 0%,#240610 100%);
 }
-.letter .salut{
-  display:block;font-style:italic;font-size:clamp(20px,5.2vw,23px);color:var(--wine);
-  margin-bottom:.7em;
+.gota{
+  display:flex;align-items:center;gap:7px;justify-content:center;
+  margin:0 auto clamp(28px,7vw,38px);max-width:230px;
 }
-.letter p+p{margin-top:1em}
-.letter .sign{
-  display:block;margin-top:1.5em;font-style:italic;font-size:clamp(19px,5vw,22px);color:var(--wine-soft);
-}
-.letter .sign b{display:block;font-weight:500;font-style:normal;letter-spacing:.02em;font-size:1.16em;color:var(--wine)}
+.gota i{display:block;height:1px;flex:1;background:rgba(201,161,92,.4)}
+.gota em{display:block;width:4px;height:4px;background:var(--marigold);transform:rotate(45deg);opacity:.85}
+.gota em:nth-of-type(2){opacity:.55}
+.gota em:nth-of-type(3){opacity:.85}
 
-/* ---------- moment ---------- */
-.moment{margin:clamp(40px,9vw,56px) auto 0;width:min(100%,300px);text-align:center}
-.moment .shot{
-  position:relative;padding:8px;border-radius:8px;
-  background:#fffdf8;
-  box-shadow:0 18px 34px -22px rgba(74,16,32,.45), 0 1px 3px rgba(74,16,32,.1);
-  transform:rotate(-1.6deg);
+.letter p{
+  font-size:clamp(18.5px,4.9vw,21px);line-height:1.78;color:var(--cream-dim);
+  max-width:38ch;margin:0 auto;
 }
-.moment img{display:block;width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:4px}
+.letter p+p{margin-top:1.05em}
+.letter p.salut{
+  font-style:italic;font-size:clamp(20px,5.2vw,23px);color:var(--cream);
+  margin-bottom:1.1em;
+}
+.letter p.hi{
+  color:var(--cream);font-style:italic;font-size:clamp(19px,5vw,22px);
+}
+.sign{
+  display:block;margin:clamp(30px,7vw,40px) auto 0;max-width:38ch;
+  font-style:italic;font-size:clamp(17px,4.4vw,19px);color:rgba(247,236,220,.5);
+}
+.sign b{display:block;font-style:normal;font-weight:500;font-size:1.5em;letter-spacing:.01em;color:var(--cream);margin-top:.1em}
+
+/* ---------- the other afternoon ---------- */
+.moment{
+  position:relative;z-index:2;
+  padding:0 clamp(22px,6.4vw,34px) clamp(50px,12vw,70px);
+  background:#240610;
+}
+.moment figure{max-width:300px;margin:0 auto}
+.moment .shot{position:relative;display:block;overflow:hidden;border-radius:2px}
+.moment .shot img{display:block;width:100%;height:auto;filter:saturate(.96)}
+.moment .shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(201,161,92,.28)}
 .moment figcaption{
-  margin-top:14px;font-style:italic;font-size:16px;color:rgba(74,16,32,.62);
+  margin-top:14px;text-align:center;
+  font-family:'Jost',system-ui,sans-serif;font-size:9.5px;letter-spacing:.34em;
+  text-transform:uppercase;color:rgba(247,236,220,.42);
 }
 
 /* ---------- close ---------- */
 .close{
-  margin:clamp(46px,10vw,64px) auto 0;text-align:center;
+  position:relative;z-index:2;text-align:center;
+  padding:clamp(46px,11vw,64px) clamp(22px,6.4vw,34px) clamp(56px,13vw,76px);
+  background:linear-gradient(180deg,#240610 0%,#1d050c 100%);
 }
-.close .line{
-  font-size:clamp(23px,6.4vw,28px);font-style:italic;color:var(--wine);line-height:1.35;
+.close .big{
+  font-style:italic;font-size:clamp(30px,8.6vw,40px);line-height:1.2;color:var(--cream);
 }
-.close .date{
-  margin-top:16px;font-family:'Jost',system-ui,sans-serif;font-size:11px;font-weight:300;
-  letter-spacing:.4em;text-transform:uppercase;color:rgba(74,16,32,.45);padding-left:.4em;
+.close .big em{color:var(--marigold);font-style:italic}
+.close .sub{
+  margin-top:14px;font-family:'Jost',system-ui,sans-serif;font-size:10px;
+  letter-spacing:.42em;text-transform:uppercase;color:rgba(247,236,220,.42);padding-left:.42em;
 }
-.close .heart{
-  display:block;margin:22px auto 0;width:18px;height:18px;opacity:.7;
-  animation:beat 4.6s ease-in-out infinite;
-}
-@keyframes beat{0%,86%,100%{transform:scale(1)}92%{transform:scale(1.14)}}
+.close .gota{margin-top:clamp(30px,7vw,40px);margin-bottom:0}
 
-/* ---------- reveal ---------- */
-.rev{opacity:0;transform:translateY(20px);transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
+.rev{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rev.in{opacity:1;transform:none}
-
 @media (prefers-reduced-motion:reduce){
-  .glow{animation:none}
-  .frame,.frame img{animation:none;opacity:1;transform:none}
   .rev{opacity:1;transform:none;transition:none}
-  .close .heart{animation:none}
-}
-@media (min-width:620px){
-  .page{max-width:600px;padding-top:56px}
-  .frame{width:min(100%,420px)}
+  .bands b{animation:none;opacity:.5}
+  .hero .media img{transform:none}
 }
 </style>
 </head>
 <body>
-<div class="glow"></div>
 <div class="grain"></div>
 <main class="page">
 
-  <header>
-    <p class="eyebrow">16 &middot; 12 &middot; 2026</p>
-    <div class="rule"><span></span><i></i><span></span></div>
-    <h1><span class="l1">Happy</span><span class="l2">Anniversary</span></h1>
-    <div class="frame"><img src="hero.jpg" alt="Soni and Sumed together" width="1000" height="1250"></div>
-    <p class="names">Soni <span class="amp">&amp;</span> Sumed</p>
-    <p class="tagline">for the two of you</p>
-  </header>
+  <section class="hero">
+    <div class="media">
+      <img id="heroimg" src="hero.jpg" alt="Soni and Sumed" width="1000" height="1250">
+      <div class="fade"></div>
+      <div class="top"><span>For the two of you</span><span class="r">16 &middot; 12 &middot; 2026</span></div>
+    </div>
 
-  <section class="letter rev">
-    <span class="salut">Soni didi, Sumed jiju,</span>
+    <div class="hero-panel">
+      <p class="kicker">Happy Anniversary</p>
+      <div class="names">
+        <span class="soni">Soni</span><span class="amp">&amp;</span><span class="sumed">Sumed</span>
+      </div>
+      <p class="hero-note">One of you in front, one of you a step behind, exactly the way the photo caught you.</p>
+      <div class="date-line"><span>16 December 2026</span><i></i></div>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="bands"><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="gota"><i></i><em></em><em></em><em></em><i></i></div>
+
+    <p class="salut">Soni didi, Sumed jiju,</p>
     <p>Some things are easy to see without anyone saying them. You two are good together. The easy way you stand next to each other, the laugh that starts before the joke is even finished, the way a room settles down when you walk into it.</p>
     <p>Thank you for being so warm to everyone around you, and for making home feel like a place where there is always room for one more. It is a rare thing, and you do it without trying.</p>
     <p>I hope this year is kind to you both. Slow mornings, good food, long laughter, and a little more time for yourselves than the last one gave you.</p>
-    <p>Happy anniversary. Here is to the two of you, and to every year after this one.</p>
+    <p class="hi">Happy anniversary. Here is to the two of you, and to every year after this one.</p>
     <span class="sign">With love,<b>Nikhil</b></span>
   </section>
 
-  <figure class="moment rev">
-    <div class="shot"><img src="m1.jpg" alt="Soni and Sumed under an umbrella" width="700" height="840" loading="lazy"></div>
-    <figcaption>one rainy afternoon</figcaption>
-  </figure>
+  <section class="moment rev">
+    <figure>
+      <span class="shot"><img src="m1.jpg" alt="Soni and Sumed under an umbrella" width="700" height="840" loading="lazy"></span>
+      <figcaption>Another afternoon, the same two</figcaption>
+    </figure>
+  </section>
 
   <footer class="close rev">
-    <p class="line">Happy anniversary,<br>you two.</p>
-    <p class="date">16 December 2026</p>
-    <svg class="heart" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.3-9.1C1.4 8.3 3.3 4.6 6.9 4.1c2.1-.3 4 .7 5.1 2.4 1.1-1.7 3-2.7 5.1-2.4 3.6.5 5.5 4.2 4.2 7.8C19.5 16.3 12 21 12 21z" stroke="#b48a4c" stroke-width="1.2"/></svg>
+    <p class="big">Happy anniversary,<br>you <em>two</em>.</p>
+    <p class="sub">16 December 2026</p>
+    <div class="gota"><i></i><em></em><em></em><em></em><i></i></div>
   </footer>
 
 </main>
 <script>
 (function(){
-  var items = document.querySelectorAll('.rev');
-  if(!('IntersectionObserver' in window)){ items.forEach(function(el){el.classList.add('in')}); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{rootMargin:'0px 0px -12% 0px',threshold:.08});
-  items.forEach(function(el){ io.observe(el); });
+  var items=document.querySelectorAll('.rev');
+  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{rootMargin:'0px 0px -10% 0px',threshold:.06});
+    items.forEach(function(el){io.observe(el)});
+  }
+  var img=document.getElementById('heroimg');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(img&&!reduce){
+    var ticking=false;
+    var onScroll=function(){
+      if(ticking)return; ticking=true;
+      requestAnimationFrame(function(){
+        var y=window.scrollY||window.pageYOffset;
+        if(y<window.innerHeight*1.2){ img.style.setProperty('--py',(y*-0.12).toFixed(2)+'px'); }
+        ticking=false;
+      });
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+  }
 })();
 </script>
 </body>
