@@ -66,7 +66,7 @@ body{
 .open-top{display:flex;justify-content:space-between;align-items:baseline}
 .open-mid{padding:clamp(10px,4vw,24px) 0}
 .title{
-  font-size:clamp(52px,15.2vw,84px);line-height:.94;letter-spacing:-.022em;font-weight:400;
+  font-size:clamp(56px,17.4vw,92px);line-height:.94;letter-spacing:-.022em;font-weight:400;
   color:var(--paper);
 }
 .title .l2{display:block;font-style:italic;font-weight:300;padding-left:.06em}
@@ -164,8 +164,8 @@ body{
 .close .date i{flex:1;height:1px;background:var(--rule)}
 
 /* reveal for long-form blocks: a slow unmask, not a fade-up */
-.unmask{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.16,.84,.24,1)}
-.unmask.in{clip-path:inset(0 0 0 0)}
+.unmask{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.16,.84,.24,1)}
+.unmask-outer.in .unmask{clip-path:inset(0 0 0 0)}
 
 @media (prefers-reduced-motion:reduce){
   .title .ch{opacity:1;transform:none;filter:none;animation:none}
@@ -205,7 +205,6 @@ body{
 
     <div class="open-bot">
       <span class="scroll" id="scrollcue"></span>
-      <span class="cap">Sixteen December</span>
     </div>
   </section>
 
@@ -218,12 +217,14 @@ body{
 
   <section class="letter">
     <div class="label"><span class="cap cap-amber">For Soni didi &amp; Sumed jiju</span></div>
+    <div class="unmask-outer">
     <div class="unmask" id="letter">
       <p class="salut">Soni didi, Sumed jiju,</p>
       <p>Some things are easy to see without anyone saying them. You two are good together. The easy way you stand next to each other, the laugh that starts before the joke is even finished, the way a room warms up when you walk into it.</p>
       <p>Thank you for being so warm to everyone around you, and for making home feel like a place where there is always room for one more. It is a rare thing, and you do it without trying.</p>
       <p>I hope this year is kind to you both. Slow mornings, good food, long laughter, and a little more time for yourselves than the last year gave you.</p>
       <p class="hi">Happy anniversary. Here is to the two of you, and to every year after this one.</p>
+    </div>
     </div>
     <div class="sign"><span>With love</span><b>Nikhil</b></div>
   </section>
@@ -259,7 +260,7 @@ body{
   setTimeout(function(){ document.getElementById('names').classList.add('go'); }, 60);
   setTimeout(function(){ document.getElementById('scrollcue').classList.add('go'); }, 60);
 
-  var items = document.querySelectorAll('.unmask');
+  var items = document.querySelectorAll('.unmask-outer');
   if(!('IntersectionObserver' in window) || reduce){
     items.forEach(function(el){ el.classList.add('in'); });
     return;
