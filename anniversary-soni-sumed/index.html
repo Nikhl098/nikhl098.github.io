@@ -3,278 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Soni &amp; Sumed — 16 December</title>
-<meta name="description" content="A wish for Soni and Sumed, on their anniversary.">
-<meta property="og:title" content="Soni &amp; Sumed — Happy Anniversary">
-<meta property="og:description" content="A wish for Soni and Sumed, on their anniversary.">
+<title>Happy Anniversary — Soni &amp; Sumed</title>
+<meta name="description" content="A wish for Soni and Sumed, on 16 December.">
+<meta property="og:title" content="Happy Anniversary — Soni &amp; Sumed">
+<meta property="og:description" content="A wish for Soni and Sumed, on 16 December.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://nikhl098.github.io/anniversary-soni-sumed/hero.jpg">
-<meta property="og:image:width" content="1000">
-<meta property="og:image:height" content="1250">
-<meta name="theme-color" content="#2a0711">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e08a3c'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://nikhl098.github.io/anniversary-soni-sumed/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c9985e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --night:#2a0711;
-  --night-2:#1d050c;
-  --velvet:#4a1020;
-  --marigold:#e08a3c;
-  --marigold-deep:#c9762b;
-  --gold:#c9a15c;
-  --cream:#f7ecdc;
-  --cream-dim:rgba(247,236,220,.72);
+  --ink:#08090b;
+  --ink-2:#0d0f12;
+  --paper:#efeae1;
+  --paper-dim:rgba(239,234,225,.66);
+  --paper-faint:rgba(239,234,225,.34);
+  --amber:#c9985e;
+  --rule:rgba(239,234,225,.16);
 }
-html{background:var(--night);-webkit-text-size-adjust:100%}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
 body{
-  background:var(--night);
-  color:var(--cream);
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:400;line-height:1.55;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  font-weight:400;line-height:1.6;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-.grain{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* film grain + vignette */
+.grain{position:fixed;inset:-10%;z-index:20;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainShift 6s steps(6) infinite;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}20%{transform:translate(-1.5%,1%)}40%{transform:translate(1%,-1.5%)}
+  60%{transform:translate(-1%,-1%)}80%{transform:translate(1.5%,1.5%)}100%{transform:translate(0,0)}
+}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%,rgba(8,9,11,0) 40%,rgba(8,9,11,.55) 100%);}
 
-.page{position:relative;width:100%;max-width:520px;margin:0 auto;overflow:hidden}
+.page{position:relative;z-index:2;width:100%;max-width:520px;margin:0 auto}
+@media (min-width:820px){.page{max-width:660px}}
 
-/* ---------- hero: the photo dissolves into the page ---------- */
-.hero{position:relative}
-.hero .media{position:relative;overflow:hidden}
-.hero .media img{
-  display:block;width:100%;height:auto;
-  transform:translate3d(0,var(--py,0px),0) scale(1.04);
-  will-change:transform;
-  filter:saturate(.93) contrast(1.04) brightness(.97);
+.cap{
+  font-family:'Jost',system-ui,sans-serif;font-size:10px;font-weight:300;
+  letter-spacing:.42em;text-transform:uppercase;color:var(--paper-faint);
 }
-.hero .media::before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:linear-gradient(180deg,rgba(42,7,17,.82) 0%,rgba(42,7,17,.3) 13%,rgba(42,7,17,.1) 40%,rgba(42,7,17,.14) 74%,rgba(42,7,17,.22) 100%);
-}
-.hero .fade{
-  position:absolute;z-index:2;left:0;right:0;bottom:0;height:34%;
-  background:linear-gradient(180deg,rgba(42,7,17,0) 0%,rgba(42,7,17,.55) 46%,#2a0711 88%);
-  pointer-events:none;
-}
-.hero .top{
-  position:absolute;top:0;left:0;right:0;
-  display:flex;justify-content:space-between;align-items:flex-start;
-  padding:clamp(16px,5vw,26px) clamp(18px,5.4vw,28px);
-  font-family:'Jost',system-ui,sans-serif;
-  font-size:10px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;
-  color:rgba(247,236,220,.8);
-  text-shadow:0 1px 14px rgba(20,4,9,.65);
-}
-.hero .top .r{letter-spacing:.28em;color:rgba(247,236,220,.62)}
+.cap-amber{color:var(--amber)}
 
-.hero-panel{
-  position:relative;z-index:2;
-  margin-top:-11%;
-  padding:0 clamp(20px,6.2vw,32px) clamp(34px,8vw,44px);
+/* ---------------- opening ---------------- */
+.open{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(22px,6vw,34px) clamp(22px,6.4vw,36px) clamp(26px,7vw,40px);
 }
-.kicker{
-  font-family:'Jost',system-ui,sans-serif;font-size:10.5px;font-weight:400;
-  letter-spacing:.46em;text-transform:uppercase;color:var(--marigold);
-  padding-left:.46em;
+.open-top{display:flex;justify-content:space-between;align-items:baseline}
+.open-mid{padding:clamp(10px,4vw,24px) 0}
+.title{
+  font-size:clamp(52px,15.2vw,84px);line-height:.94;letter-spacing:-.022em;font-weight:400;
+  color:var(--paper);
 }
-.names{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.1em .16em;margin-top:.18em}
-.names .soni{
-  font-style:italic;font-weight:400;font-size:clamp(30px,9.2vw,40px);
-  color:#eeb27c;line-height:1;margin-bottom:.62em;
-}
-.names .amp{
-  font-size:clamp(18px,5.4vw,22px);color:var(--gold);line-height:1;
-  margin-bottom:.95em;opacity:.9;
-}
-.names .sumed{
-  font-weight:500;font-size:clamp(54px,18.4vw,86px);line-height:.86;
-  letter-spacing:-.018em;color:var(--cream);
-}
+.title .l2{display:block;font-style:italic;font-weight:300;padding-left:.06em}
+.title .ch{display:inline-block;opacity:0;transform:translateY(.14em);filter:blur(7px)}
+.title.go .ch{animation:settle 1.5s cubic-bezier(.16,.84,.24,1) forwards}
+@keyframes settle{to{opacity:1;transform:none;filter:blur(0)}}
 
-.hero-panel{padding-bottom:clamp(38px,9vw,52px)}
-.hero-note{
-  margin-top:clamp(16px,4.4vw,22px);max-width:24ch;
-  font-size:clamp(15px,4.2vw,17px);font-style:italic;line-height:1.45;
-  color:rgba(247,236,220,.6);
+.rule{
+  position:relative;height:1px;margin:clamp(26px,7vw,38px) 0 clamp(18px,4.6vw,24px);
+  background:var(--rule);overflow:hidden;
 }
-.date-line{
-  margin-top:clamp(18px,4.6vw,24px);display:flex;align-items:center;gap:12px;
+.rule::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,152,94,0),var(--amber) 12%,var(--amber) 88%,rgba(201,152,94,0));
+  transform:scaleX(0);transform-origin:left center;
 }
-.date-line span{
-  font-family:'Jost',system-ui,sans-serif;font-size:10.5px;letter-spacing:.4em;
-  text-transform:uppercase;color:rgba(247,236,220,.55);padding-left:.4em;
-}
-.date-line i{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,161,92,.55),rgba(201,161,92,0))}
+.rule.go::after{animation:draw 2.2s cubic-bezier(.22,.8,.24,1) .55s forwards}
+@keyframes draw{to{transform:scaleX(1)}}
 
-/* ---------- the light bands from the hall, carried down the page ---------- */
-.bands{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bands b{
-  position:absolute;top:0;bottom:0;width:1px;display:block;
-  background:linear-gradient(180deg,rgba(224,138,60,0) 0%,rgba(224,138,60,.22) 22%,rgba(224,138,60,.05) 60%,rgba(224,138,60,0) 100%);
-  animation:shimmer 9s ease-in-out infinite;
+.names{
+  display:flex;align-items:baseline;gap:.9em;flex-wrap:wrap;
+  opacity:0;transform:translateY(6px);
 }
-.bands b:nth-child(1){left:9%;animation-delay:0s}
-.bands b:nth-child(2){left:31%;animation-delay:1.4s;opacity:.7}
-.bands b:nth-child(3){left:52%;animation-delay:.7s;opacity:.5}
-.bands b:nth-child(4){left:74%;animation-delay:2.1s;opacity:.8}
-.bands b:nth-child(5){left:91%;animation-delay:1s;opacity:.55}
-@keyframes shimmer{0%,100%{opacity:.25}50%{opacity:.85}}
+.names.go{animation:rise 1.4s cubic-bezier(.16,.84,.24,1) 1.15s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.names .n{
+  font-family:'Jost',system-ui,sans-serif;font-size:clamp(12px,3.4vw,14px);
+  font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:var(--paper);
+}
+.names .amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5em;
+  color:var(--amber);line-height:0;position:relative;top:.06em}
 
-/* ---------- letter ---------- */
-.letter{
-  position:relative;z-index:2;
-  padding:clamp(40px,10vw,58px) clamp(22px,6.4vw,34px) clamp(46px,11vw,64px);
+.open-bot{display:flex;justify-content:space-between;align-items:flex-end}
+.scroll{
+  display:block;width:1px;height:52px;background:linear-gradient(180deg,var(--amber),rgba(201,152,94,0));
+  transform:scaleY(0);transform-origin:top center;
+}
+.scroll.go{animation:drawY 2.4s cubic-bezier(.22,.8,.24,1) 1.5s forwards}
+@keyframes drawY{to{transform:scaleY(1)}}
+
+/* ---------------- plate (photo slot) ---------------- */
+.plate{
+  padding:0 clamp(22px,6.4vw,36px) clamp(56px,13vw,84px);
+}
+.plate-frame{
+  position:relative;aspect-ratio:4/5;width:100%;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
   background:
-    radial-gradient(120% 60% at 50% 0%, rgba(74,16,32,.75) 0%, rgba(42,7,17,0) 62%),
-    linear-gradient(180deg,#2a0711 0%,#240610 100%);
+    radial-gradient(120% 80% at 50% 30%, rgba(201,152,94,.055) 0%, rgba(8,9,11,0) 62%),
+    linear-gradient(180deg,#0a0b0e 0%,#0c0d10 100%);
+  display:flex;align-items:center;justify-content:center;
 }
-.gota{
-  display:flex;align-items:center;gap:7px;justify-content:center;
-  margin:0 auto clamp(28px,7vw,38px);max-width:230px;
+.plate-frame::before,.plate-frame::after{
+  content:"";position:absolute;width:1px;height:34px;background:var(--amber);opacity:.5;
 }
-.gota i{display:block;height:1px;flex:1;background:rgba(201,161,92,.4)}
-.gota em{display:block;width:4px;height:4px;background:var(--marigold);transform:rotate(45deg);opacity:.85}
-.gota em:nth-of-type(2){opacity:.55}
-.gota em:nth-of-type(3){opacity:.85}
+.plate-frame::before{top:-1px;left:0}
+.plate-frame::after{bottom:-1px;right:0}
+.plate-frame p{
+  font-style:italic;font-size:clamp(20px,5.6vw,26px);color:rgba(239,234,225,.5);
+  letter-spacing:.01em;
+}
 
-.letter p{
-  font-size:clamp(18.5px,4.9vw,21px);line-height:1.78;color:var(--cream-dim);
-  max-width:38ch;margin:0 auto;
+/* ---------------- letter ---------------- */
+.letter{
+  padding:clamp(52px,12vw,76px) clamp(24px,7vw,40px) clamp(56px,13vw,80px);
+  border-top:1px solid var(--rule);
 }
-.letter p+p{margin-top:1.05em}
+.letter .label{margin-bottom:clamp(26px,6.4vw,34px)}
+.letter p{
+  font-size:clamp(18.5px,4.9vw,21px);line-height:1.85;color:var(--paper-dim);
+  max-width:36ch;
+}
+.letter p+p{margin-top:1.1em}
 .letter p.salut{
-  font-style:italic;font-size:clamp(20px,5.2vw,23px);color:var(--cream);
+  font-style:italic;color:var(--paper);font-size:clamp(20px,5.2vw,23px);
   margin-bottom:1.1em;
 }
-.letter p.hi{
-  color:var(--cream);font-style:italic;font-size:clamp(19px,5vw,22px);
+.letter p.hi{color:var(--paper);font-style:italic}
+.sign{margin-top:clamp(30px,7.4vw,42px);text-align:right}
+.sign span{
+  display:block;font-family:'Jost',system-ui,sans-serif;font-size:9.5px;
+  letter-spacing:.36em;text-transform:uppercase;color:var(--paper-faint);
 }
-.sign{
-  display:block;margin:clamp(30px,7vw,40px) auto 0;max-width:38ch;
-  font-style:italic;font-size:clamp(17px,4.4vw,19px);color:rgba(247,236,220,.5);
-}
-.sign b{display:block;font-style:normal;font-weight:500;font-size:1.5em;letter-spacing:.01em;color:var(--cream);margin-top:.1em}
+.sign b{display:block;font-weight:400;font-style:italic;font-size:clamp(24px,6.4vw,30px);color:var(--paper);margin-top:.24em}
 
-/* ---------- the other afternoon ---------- */
-.moment{
-  position:relative;z-index:2;
-  padding:0 clamp(22px,6.4vw,34px) clamp(50px,12vw,70px);
-  background:#240610;
-}
-.moment figure{max-width:300px;margin:0 auto}
-.moment .shot{position:relative;display:block;overflow:hidden;border-radius:2px}
-.moment .shot img{display:block;width:100%;height:auto;filter:saturate(.96)}
-.moment .shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(201,161,92,.28)}
-.moment figcaption{
-  margin-top:14px;text-align:center;
-  font-family:'Jost',system-ui,sans-serif;font-size:9.5px;letter-spacing:.34em;
-  text-transform:uppercase;color:rgba(247,236,220,.42);
-}
-
-/* ---------- close ---------- */
+/* ---------------- close ---------------- */
 .close{
-  position:relative;z-index:2;text-align:center;
-  padding:clamp(46px,11vw,64px) clamp(22px,6.4vw,34px) clamp(56px,13vw,76px);
-  background:linear-gradient(180deg,#240610 0%,#1d050c 100%);
+  padding:clamp(56px,13vw,84px) clamp(24px,7vw,40px) clamp(64px,15vw,96px);
+  border-top:1px solid var(--rule);text-align:left;
 }
 .close .big{
-  font-style:italic;font-size:clamp(30px,8.6vw,40px);line-height:1.2;color:var(--cream);
+  font-style:italic;font-weight:300;font-size:clamp(30px,8.4vw,42px);line-height:1.22;color:var(--paper);
 }
-.close .big em{color:var(--marigold);font-style:italic}
-.close .sub{
-  margin-top:14px;font-family:'Jost',system-ui,sans-serif;font-size:10px;
-  letter-spacing:.42em;text-transform:uppercase;color:rgba(247,236,220,.42);padding-left:.42em;
-}
-.close .gota{margin-top:clamp(30px,7vw,40px);margin-bottom:0}
+.close .big em{color:var(--amber);font-style:italic}
+.close .date{margin-top:clamp(26px,6.4vw,34px);display:flex;align-items:center;gap:14px}
+.close .date i{flex:1;height:1px;background:var(--rule)}
 
-.rev{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
-.rev.in{opacity:1;transform:none}
+/* reveal for long-form blocks: a slow unmask, not a fade-up */
+.unmask{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.16,.84,.24,1)}
+.unmask.in{clip-path:inset(0 0 0 0)}
+
 @media (prefers-reduced-motion:reduce){
-  .rev{opacity:1;transform:none;transition:none}
-  .bands b{animation:none;opacity:.5}
-  .hero .media img{transform:none}
-}
-@media (min-width:760px){
-  .page{max-width:560px;box-shadow:0 0 90px rgba(0,0,0,.45)}
-  .hero .media{max-height:74vh;overflow:hidden}
-  .hero .media img{height:74vh;object-fit:cover;object-position:50% 26%}
+  .title .ch{opacity:1;transform:none;filter:none;animation:none}
+  .rule::after{transform:scaleX(1);animation:none}
+  .names{opacity:1;transform:none;animation:none}
+  .scroll{transform:scaleY(1);animation:none}
+  .grain{animation:none}
+  .unmask{clip-path:none;transition:none}
 }
 </style>
 </head>
 <body>
 <div class="grain"></div>
+<div class="vignette"></div>
 <main class="page">
 
-  <section class="hero">
-    <div class="media">
-      <img id="heroimg" src="hero.jpg" alt="Soni and Sumed" width="1000" height="1250">
-      <div class="fade"></div>
-      <div class="top"><span>For the two of you</span><span class="r">16 &middot; 12 &middot; 2026</span></div>
+  <section class="open">
+    <div class="open-top">
+      <span class="cap">16 &middot; 12 &middot; 2026</span>
+      <span class="cap">A wish</span>
     </div>
 
-    <div class="hero-panel">
-      <p class="kicker">Happy Anniversary</p>
-      <div class="names">
-        <span class="soni">Soni</span><span class="amp">&amp;</span><span class="sumed">Sumed</span>
+    <div class="open-mid">
+      <h1 class="title" id="title"><span class="l1" data-split>Happy</span><span class="l2" data-split>Anniversary</span></h1>
+      <div class="rule" id="rule"></div>
+      <div class="names" id="names">
+        <span class="n">Soni</span><span class="amp">&amp;</span><span class="n">Sumed</span>
       </div>
-      <p class="hero-note">One of you in front, one of you a step behind, exactly the way the photo caught you.</p>
+    </div>
+
+    <div class="open-bot">
+      <span class="scroll" id="scrollcue"></span>
+      <span class="cap">Sixteen December</span>
+    </div>
+  </section>
+
+  <!-- photo plate: the frame where their photograph goes -->
+  <section class="plate">
+    <div class="plate-frame">
+      <p>the two of you</p>
     </div>
   </section>
 
   <section class="letter">
-    <div class="bands"><b></b><b></b><b></b><b></b><b></b></div>
-    <div class="gota"><i></i><em></em><em></em><em></em><i></i></div>
-
-    <p class="salut">Soni didi, Sumed jiju,</p>
-    <p>Some things are easy to see without anyone saying them. You two are good together. The easy way you stand next to each other, the laugh that starts before the joke is even finished, the way a room warms up when you walk into it.</p>
-    <p>Thank you for being so warm to everyone around you, and for making home feel like a place where there is always room for one more. It is a rare thing, and you do it without trying.</p>
-    <p>I hope this year is kind to you both. Slow mornings, good food, long laughter, and a little more time for yourselves than the last year gave you.</p>
-    <p class="hi">Happy anniversary. Here is to the two of you, and to every year after this one.</p>
-    <span class="sign">With love,<b>Nikhil</b></span>
+    <div class="label"><span class="cap cap-amber">For Soni didi &amp; Sumed jiju</span></div>
+    <div class="unmask" id="letter">
+      <p class="salut">Soni didi, Sumed jiju,</p>
+      <p>Some things are easy to see without anyone saying them. You two are good together. The easy way you stand next to each other, the laugh that starts before the joke is even finished, the way a room warms up when you walk into it.</p>
+      <p>Thank you for being so warm to everyone around you, and for making home feel like a place where there is always room for one more. It is a rare thing, and you do it without trying.</p>
+      <p>I hope this year is kind to you both. Slow mornings, good food, long laughter, and a little more time for yourselves than the last year gave you.</p>
+      <p class="hi">Happy anniversary. Here is to the two of you, and to every year after this one.</p>
+    </div>
+    <div class="sign"><span>With love</span><b>Nikhil</b></div>
   </section>
 
-  <section class="moment rev">
-    <figure>
-      <span class="shot"><img src="m1.jpg" alt="Soni and Sumed under an umbrella" width="700" height="840" loading="lazy"></span>
-      <figcaption>Another afternoon, the same two</figcaption>
-    </figure>
-  </section>
-
-  <footer class="close rev">
+  <footer class="close">
     <p class="big">Happy anniversary,<br>you <em>two</em>.</p>
-    <p class="sub">16 December 2026</p>
-    <div class="gota"><i></i><em></em><em></em><em></em><i></i></div>
+    <div class="date"><span class="cap">16 December 2026</span><i></i></div>
   </footer>
 
 </main>
 <script>
 (function(){
-  var items=document.querySelectorAll('.rev');
-  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});}
-  else{
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-    },{rootMargin:'0px 0px -10% 0px',threshold:.06});
-    items.forEach(function(el){io.observe(el)});
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // split the title into letters so they can settle one by one
+  var title = document.getElementById('title');
+  var delay = 0;
+  title.querySelectorAll('[data-split]').forEach(function(line){
+    var text = line.textContent.trim();
+    line.textContent = '';
+    for (var i=0;i<text.length;i++){
+      var s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = text[i] === ' ' ? '\u00a0' : text[i];
+      s.style.animationDelay = (0.12 + delay*0.045).toFixed(3)+'s';
+      line.appendChild(s);
+      delay++;
+    }
+  });
+  requestAnimationFrame(function(){ title.classList.add('go'); });
+
+  setTimeout(function(){ document.getElementById('rule').classList.add('go'); }, 60);
+  setTimeout(function(){ document.getElementById('names').classList.add('go'); }, 60);
+  setTimeout(function(){ document.getElementById('scrollcue').classList.add('go'); }, 60);
+
+  var items = document.querySelectorAll('.unmask');
+  if(!('IntersectionObserver' in window) || reduce){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
   }
-  var img=document.getElementById('heroimg');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(img&&!reduce){
-    var ticking=false;
-    var onScroll=function(){
-      if(ticking)return; ticking=true;
-      requestAnimationFrame(function(){
-        var y=window.scrollY||window.pageYOffset;
-        if(y<window.innerHeight*1.2){ img.style.setProperty('--py',(y*-0.12).toFixed(2)+'px'); }
-        ticking=false;
-      });
-    };
-    window.addEventListener('scroll',onScroll,{passive:true});
-  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -14% 0px',threshold:.05});
+  items.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
