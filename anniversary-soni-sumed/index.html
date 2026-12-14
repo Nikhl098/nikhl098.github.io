@@ -41,11 +41,6 @@ body{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");}
 
 .page{position:relative;width:100%;max-width:520px;margin:0 auto;overflow:hidden}
-@media (min-width:760px){
-  .page{max-width:560px;box-shadow:0 0 90px rgba(0,0,0,.45)}
-  .hero .media{max-height:74vh;overflow:hidden}
-  .hero .media img{height:74vh;object-fit:cover;object-position:50% 26%}
-}
 
 /* ---------- hero: the photo dissolves into the page ---------- */
 .hero{position:relative}
@@ -200,6 +195,11 @@ body{
   .rev{opacity:1;transform:none;transition:none}
   .bands b{animation:none;opacity:.5}
   .hero .media img{transform:none}
+}
+@media (min-width:760px){
+  .page{max-width:560px;box-shadow:0 0 90px rgba(0,0,0,.45)}
+  .hero .media{max-height:74vh;overflow:hidden}
+  .hero .media img{height:74vh;object-fit:cover;object-position:50% 26%}
 }
 </style>
 </head>
