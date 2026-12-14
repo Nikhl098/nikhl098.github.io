@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Anniversary, Soni &amp; Sumed</title>
+<meta name="description" content="A small wish for Soni and Sumed, on their anniversary.">
+<meta property="og:title" content="Happy Anniversary, Soni &amp; Sumed">
+<meta property="og:description" content="A small wish for Soni and Sumed, on their anniversary.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nikhl098.github.io/anniversary-soni-sumed/hero.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1250">
+<meta name="theme-color" content="#fbf3e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' x='6' font-size='22'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --cream:#fbf3e6;
+  --cream-deep:#f6e8d6;
+  --wine:#4a1020;
+  --wine-soft:#6b2233;
+  --marigold:#c9762b;
+  --marigold-soft:#e0994e;
+  --gold:#b48a4c;
+  --gold-pale:#dcc08a;
+}
+html{background:var(--cream);-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(120% 70% at 50% -8%, #fdeedd 0%, rgba(253,238,221,0) 62%),
+    radial-gradient(90% 50% at 50% 108%, #f7e3cb 0%, rgba(247,227,203,0) 60%),
+    linear-gradient(180deg, #fdf8f0 0%, var(--cream) 45%, #f8ecdc 100%);
+  color:var(--wine);
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  font-weight:400;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.glow{
+  position:fixed;left:50%;top:-14vh;width:130vw;height:70vh;transform:translateX(-50%);
+  pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side, rgba(224,153,78,.28), rgba(224,153,78,0) 72%);
+  animation:drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  from{transform:translateX(-52%) translateY(0) scale(1)}
+  to{transform:translateX(-48%) translateY(3vh) scale(1.08)}
+}
+.page{
+  position:relative;z-index:1;
+  width:100%;max-width:560px;margin:0 auto;
+  padding:clamp(28px,7vw,46px) clamp(20px,6vw,34px) clamp(40px,9vw,64px);
+}
+
+/* ---------- hero ---------- */
+.eyebrow{
+  font-family:'Jost',system-ui,sans-serif;
+  font-size:11px;font-weight:400;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--marigold);text-align:center;padding-left:.42em;
+}
+.rule{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;
+  width:100%;max-width:200px;
+}
+.rule span{display:block;height:1px;flex:1;background:linear-gradient(90deg,rgba(180,138,76,0),rgba(180,138,76,.75))}
+.rule span:last-child{background:linear-gradient(270deg,rgba(180,138,76,0),rgba(180,138,76,.75))}
+.rule i{width:5px;height:5px;transform:rotate(45deg);background:var(--gold);display:block;opacity:.85}
+
+h1{
+  margin-top:18px;text-align:center;font-weight:400;
+  font-size:clamp(40px,12.4vw,60px);line-height:1.02;letter-spacing:-.01em;
+}
+h1 .l1{display:block;font-weight:300}
+h1 .l2{
+  display:block;font-style:italic;font-weight:500;
+  background:linear-gradient(96deg,#6b2233 0%,#a8552c 42%,#c9762b 62%,#8a3a25 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  padding-bottom:.06em;
+}
+
+.frame{
+  position:relative;margin:clamp(24px,6vw,34px) auto 0;
+  width:min(100%,392px);
+  padding:9px;
+  border-radius:210px 210px 16px 16px;
+  background:linear-gradient(160deg,rgba(220,192,138,.95),rgba(180,138,76,.55) 38%,rgba(224,153,78,.75) 72%,rgba(180,138,76,.6));
+  box-shadow:0 26px 50px -28px rgba(74,16,32,.42), 0 2px 10px rgba(74,16,32,.08);
+  opacity:0;transform:translateY(22px) scale(1.015);
+  animation:frameIn 1.5s cubic-bezier(.2,.7,.2,1) .18s forwards;
+}
+@keyframes frameIn{to{opacity:1;transform:none}}
+.frame img{
+  display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 42%;
+  border-radius:202px 202px 8px 8px;
+  transform:scale(1.06);animation:settle 2.6s cubic-bezier(.2,.7,.2,1) .18s forwards;
+}
+@keyframes settle{to{transform:scale(1)}}
+.frame::after{
+  content:"";position:absolute;inset:-9px;border-radius:219px 219px 22px 22px;
+  border:1px solid rgba(180,138,76,.42);pointer-events:none;
+}
+
+.names{
+  margin-top:clamp(22px,5.4vw,28px);text-align:center;
+  font-size:clamp(25px,7.4vw,32px);font-style:italic;font-weight:400;letter-spacing:.02em;
+  color:var(--wine-soft);
+}
+.names .amp{font-style:normal;color:var(--marigold);padding:0 .18em}
+.tagline{
+  margin-top:12px;text-align:center;
+  font-family:'Jost',system-ui,sans-serif;font-size:11.5px;font-weight:300;
+  letter-spacing:.34em;text-transform:uppercase;color:rgba(74,16,32,.5);padding-left:.34em;
+}
+
+/* ---------- letter ---------- */
+.letter{
+  margin:clamp(38px,9vw,54px) auto 0;max-width:430px;text-align:center;
+  font-size:clamp(18.5px,4.9vw,21px);line-height:1.72;color:#4d1a26;
+}
+.letter .salut{
+  display:block;font-style:italic;font-size:clamp(20px,5.2vw,23px);color:var(--wine);
+  margin-bottom:.7em;
+}
+.letter p+p{margin-top:1em}
+.letter .sign{
+  display:block;margin-top:1.5em;font-style:italic;font-size:clamp(19px,5vw,22px);color:var(--wine-soft);
+}
+.letter .sign b{display:block;font-weight:500;font-style:normal;letter-spacing:.02em;font-size:1.16em;color:var(--wine)}
+
+/* ---------- moment ---------- */
+.moment{margin:clamp(40px,9vw,56px) auto 0;width:min(100%,300px);text-align:center}
+.moment .shot{
+  position:relative;padding:8px;border-radius:8px;
+  background:#fffdf8;
+  box-shadow:0 18px 34px -22px rgba(74,16,32,.45), 0 1px 3px rgba(74,16,32,.1);
+  transform:rotate(-1.6deg);
+}
+.moment img{display:block;width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:4px}
+.moment figcaption{
+  margin-top:14px;font-style:italic;font-size:16px;color:rgba(74,16,32,.62);
+}
+
+/* ---------- close ---------- */
+.close{
+  margin:clamp(46px,10vw,64px) auto 0;text-align:center;
+}
+.close .line{
+  font-size:clamp(23px,6.4vw,28px);font-style:italic;color:var(--wine);line-height:1.35;
+}
+.close .date{
+  margin-top:16px;font-family:'Jost',system-ui,sans-serif;font-size:11px;font-weight:300;
+  letter-spacing:.4em;text-transform:uppercase;color:rgba(74,16,32,.45);padding-left:.4em;
+}
+.close .heart{
+  display:block;margin:22px auto 0;width:18px;height:18px;opacity:.7;
+  animation:beat 4.6s ease-in-out infinite;
+}
+@keyframes beat{0%,86%,100%{transform:scale(1)}92%{transform:scale(1.14)}}
+
+/* ---------- reveal ---------- */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .glow{animation:none}
+  .frame,.frame img{animation:none;opacity:1;transform:none}
+  .rev{opacity:1;transform:none;transition:none}
+  .close .heart{animation:none}
+}
+@media (min-width:620px){
+  .page{max-width:600px;padding-top:56px}
+  .frame{width:min(100%,420px)}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="grain"></div>
+<main class="page">
+
+  <header>
+    <p class="eyebrow">16 &middot; 12 &middot; 2026</p>
+    <div class="rule"><span></span><i></i><span></span></div>
+    <h1><span class="l1">Happy</span><span class="l2">Anniversary</span></h1>
+    <div class="frame"><img src="hero.jpg" alt="Soni and Sumed together" width="1000" height="1250"></div>
+    <p class="names">Soni <span class="amp">&amp;</span> Sumed</p>
+    <p class="tagline">for the two of you</p>
+  </header>
+
+  <section class="letter rev">
+    <span class="salut">Soni didi, Sumed jiju,</span>
+    <p>Some things are easy to see without anyone saying them. You two are good together. The easy way you stand next to each other, the laugh that starts before the joke is even finished, the way a room settles down when you walk into it.</p>
+    <p>Thank you for being so warm to everyone around you, and for making home feel like a place where there is always room for one more. It is a rare thing, and you do it without trying.</p>
+    <p>I hope this year is kind to you both. Slow mornings, good food, long laughter, and a little more time for yourselves than the last one gave you.</p>
+    <p>Happy anniversary. Here is to the two of you, and to every year after this one.</p>
+    <span class="sign">With love,<b>Nikhil</b></span>
+  </section>
+
+  <figure class="moment rev">
+    <div class="shot"><img src="m1.jpg" alt="Soni and Sumed under an umbrella" width="700" height="840" loading="lazy"></div>
+    <figcaption>one rainy afternoon</figcaption>
+  </figure>
+
+  <footer class="close rev">
+    <p class="line">Happy anniversary,<br>you two.</p>
+    <p class="date">16 December 2026</p>
+    <svg class="heart" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.3-9.1C1.4 8.3 3.3 4.6 6.9 4.1c2.1-.3 4 .7 5.1 2.4 1.1-1.7 3-2.7 5.1-2.4 3.6.5 5.5 4.2 4.2 7.8C19.5 16.3 12 21 12 21z" stroke="#b48a4c" stroke-width="1.2"/></svg>
+  </footer>
+
+</main>
+<script>
+(function(){
+  var items = document.querySelectorAll('.rev');
+  if(!('IntersectionObserver' in window)){ items.forEach(function(el){el.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -12% 0px',threshold:.08});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
