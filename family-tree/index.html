@@ -87,7 +87,10 @@
   .nm{margin:0;font-size:clamp(1.08rem,4.5vw,1.34rem);font-weight:500;color:var(--cream);line-height:1.2}
   .role{margin:7px 0 0;font-family:'Inter',system-ui,sans-serif;font-size:.53rem;
     letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);font-weight:500}
-  .amp{align-self:start;margin-top:.28em;font-style:italic;font-size:1.05rem;color:var(--cream-dim)}
+  .amp{align-self:start;margin-top:.28em;font-style:italic;font-size:1.15rem;color:var(--cream-dim);padding:0 6px}
+  .pair--stack{grid-template-columns:1fr;justify-items:center;gap:2px}
+  .pair--stack .person{width:100%}
+  .pair--stack .amp{align-self:center;margin:2px 0 4px;padding:0}
 
   /* first generation */
   .gen1{max-width:520px;margin:0 auto;--accent:rgba(241,229,205,.55)}
@@ -141,7 +144,10 @@
     .bar::after{display:none}
 
     .branches{padding-left:0;display:grid;grid-template-columns:repeat(3,1fr);
-      gap:clamp(18px,2.6vw,30px);align-items:start}
+      gap:clamp(18px,2.6vw,30px);align-items:stretch}
+    .branch{display:flex}
+    .branch > .card{flex:1;display:flex;flex-direction:column}
+    .branch .kids{margin-top:auto}
     .branches::before{display:none}
     .branch::before{left:50%;top:-34px;width:1px;height:34px;transform:scaleY(0);transform-origin:top}
     .branch.is-in::before{transform:scaleY(1)}
@@ -200,7 +206,7 @@
       <!-- Papa -->
       <section class="branch" style="--accent:#b4453b" data-reveal>
         <div class="card">
-          <div class="pair">
+          <div class="pair pair--stack">
             <div class="person">
               <p class="nm">Krisna Autar</p>
               <p class="role">Papa</p>
@@ -226,7 +232,7 @@
       <!-- Tau Bade Ram Autar -->
       <section class="branch" style="--accent:#d0813a" data-reveal>
         <div class="card">
-          <div class="pair">
+          <div class="pair pair--stack">
             <div class="person">
               <p class="nm">Bade Ram Autar</p>
               <p class="role">Tau</p>
@@ -252,7 +258,7 @@
       <!-- Chote Tau Ram Prakash -->
       <section class="branch" style="--accent:#7c9f6a" data-reveal>
         <div class="card">
-          <div class="pair">
+          <div class="pair pair--stack">
             <div class="person">
               <p class="nm">Ram Prakash</p>
               <p class="role">Chote Tau</p>
