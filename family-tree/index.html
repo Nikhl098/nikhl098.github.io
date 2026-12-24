@@ -80,10 +80,16 @@
   .siblings{
     margin:clamp(14px,3.6vw,20px) auto 0;text-align:center;
     font-size:clamp(.9rem,3.65vw,1.16rem);color:var(--cream);line-height:1.6;
-    max-width:44ch;
+    max-width:38ch;
   }
   .siblings .dot{color:var(--cream-dim);padding:0 .38em}
   .siblings .n{white-space:nowrap}
+  .siblings .grp{display:block}
+  @media (min-width:700px){
+    .siblings{max-width:none}
+    .siblings .grp{display:inline}
+    .siblings .grp + .grp::before{content:'·';color:var(--cream-dim);padding:0 .5em}
+  }
 
   /* panel where the photograph sat */
   .panel{
@@ -169,7 +175,8 @@
   </svg>
 
   <p class="siblings" data-reveal>
-    <span class="n">Nikhil Pratap Singh</span><span class="dot">·</span><span class="n">Yash Vardhan</span><span class="dot">·</span><span class="n">Sakshi</span><span class="dot">·</span><span class="n">Swechha</span>
+    <span class="grp"><span class="n">Nikhil Pratap Singh</span><span class="dot">·</span><span class="n">Yash Vardhan</span></span>
+    <span class="grp"><span class="n">Sakshi</span><span class="dot">·</span><span class="n">Swechha &amp; Sumed</span></span>
   </p>
 
   <section class="panel" data-reveal aria-label="The tau branches">
@@ -178,13 +185,13 @@
       <div class="uncle">
         <p class="names">Bade Ram Autar<span class="amp">&amp;</span>Badi Chandra Kali</p>
         <p class="roles">Tau &amp; Tai</p>
-        <p class="kids"><span class="n">Preeti</span><span class="dot">·</span><span class="n">Ratika</span><span class="dot">·</span><span class="n">Ajay</span><span class="dot">·</span><span class="n">Vijay</span></p>
+        <p class="kids"><span class="n">Preeti</span> <span class="dot">·</span> <span class="n">Ratika</span> <span class="dot">·</span> <span class="n">Ajay</span> <span class="dot">·</span> <span class="n">Vijay</span></p>
       </div>
       <div class="sep" aria-hidden="true"></div>
       <div class="uncle">
         <p class="names">Ram Prakash<span class="amp">&amp;</span>Guddi Verma</p>
         <p class="roles">Chote Tau &amp; Tai</p>
-        <p class="kids"><span class="n">Harsh</span><span class="dot">·</span><span class="n">Mayank</span><span class="dot">·</span><span class="n">Surbhi</span></p>
+        <p class="kids"><span class="n">Harsh</span> <span class="dot">·</span> <span class="n">Mayank</span> <span class="dot">·</span> <span class="n">Surbhi</span></p>
       </div>
     </div>
   </section>
