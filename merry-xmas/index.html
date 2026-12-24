@@ -46,11 +46,11 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:clamp(26px,6vh,58px) 22px calc(74px + env(safe-area-inset-bottom));
     text-align:center;
-    opacity:0;visibility:hidden;transform:translateY(16px);
+    opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;
     transition:opacity .85s ease, transform .9s cubic-bezier(.2,.72,.28,1), visibility .9s;
     overflow-y:auto;overscroll-behavior:contain;
   }
-  .scene.on{opacity:1;visibility:visible;transform:none}
+  .scene.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .scene.on [data-rv]{animation:rise .95s cubic-bezier(.2,.72,.28,1) both}
@@ -98,6 +98,7 @@
     content:"";position:absolute;width:132px;height:132px;border-radius:50%;
     border:1px solid rgba(207,95,116,.28);
     animation:pulse 4.2s ease-out infinite;
+    pointer-events:none;
   }
   .open-wrap::after{animation-delay:2.1s}
   @keyframes pulse{
@@ -459,6 +460,7 @@
   var audio = null, playing = false;
 
   function buildAudio(){
+    try {
     var b64 = (window.MUSIC_A || '') + (window.MUSIC_B || '');
     if(!b64) return null;
     var bin = atob(b64), len = bin.length, bytes = new Uint8Array(len);
@@ -467,17 +469,20 @@
     var a = new Audio();
     a.src = url; a.loop = true; a.preload = 'auto'; a.volume = 0.55;
     return a;
+    } catch(e){ return null; }
   }
 
   function startMusic(){
-    if(playing) return;
-    if(!audio) audio = buildAudio();
-    if(!audio) return;
-    var p = audio.play();
-    if(p && p.catch) p.catch(function(){});
-    playing = true;
-    soundBtn.classList.add('show');
-    soundBtn.setAttribute('aria-label','Mute music');
+    try {
+      if(playing) return;
+      if(!audio) audio = buildAudio();
+      if(!audio) return;
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){});
+      playing = true;
+      soundBtn.classList.add('show');
+      soundBtn.setAttribute('aria-label','Mute music');
+    } catch(e){}
   }
 
   function go(n){
@@ -491,10 +496,12 @@
     if(current>0) soundBtn.classList.add('show');
   }
 
-  openBtn.addEventListener('click', function(){
-    startMusic();
-    setTimeout(function(){ go(1); }, 220);
-  });
+  function openNow(){
+    try { go(1); } catch(e){}
+    try { startMusic(); } catch(e){}
+  }
+  openBtn.addEventListener('click', openNow);
+  openBtn.addEventListener('touchend', function(e){ e.preventDefault(); openNow(); }, {passive:false});
 
   [].slice.call(document.querySelectorAll('[data-next]')).forEach(function(b){
     b.addEventListener('click', function(){ go(current+1); });
